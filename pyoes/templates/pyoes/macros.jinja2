@@ -1,11 +1,6 @@
-{% macro plausible_tracker(plausible_domain_hash, plausible_omgeving, plausible_custom_init=None) %}
-  {% if plausible_omgeving in ('dev', 'test') %}
-    {% set src = "https://" ~ plausible_omgeving ~ "-webstats.onroerenderfgoed.be/js/" %}
-  {% else %}
-    {% set src = "https://plausible.io/js/" %}
-  {% endif %}
+{% macro plausible_tracker(plausible_domain_hash, plausible_custom_init=None) %}
   <!-- Privacy-friendly analytics by Plausible -->
-  <script async src="{{ src }}{{ plausible_domain_hash }}.js"></script>
+  <script async src="https://plausible.io/js/{{ plausible_domain_hash }}.js"></script>
   <script>
     window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
     plausible.init({{ plausible_custom_init if plausible_custom_init is not none else '' }})
