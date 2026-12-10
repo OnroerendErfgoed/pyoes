@@ -4,7 +4,7 @@ from pyramid.response import FileResponse
 from pyramid.view import view_config
 
 
-class StaticView(object):
+class StaticView:
     """
     Views voor aan de root gebonden static files.
     """

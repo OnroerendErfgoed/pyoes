@@ -1,12 +1,9 @@
-# -*- coding: utf8 -*-
 import unittest
 
-from pyoes.utils import (
-    _fuzzy_date_formatter,
-    datetime_format_filter,
-    fuzzy_date_format_filter,
-    set_attr_filter,
-)
+from pyoes.utils import _fuzzy_date_formatter
+from pyoes.utils import datetime_format_filter
+from pyoes.utils import fuzzy_date_format_filter
+from pyoes.utils import set_attr_filter
 
 
 class TestSetAttr(unittest.TestCase):
