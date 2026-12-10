@@ -17,6 +17,8 @@ jobs:
       pull-requests: write # coverage comment
     with:
       runs-on: ubuntu-latest # public repo: no self-hosted runners
+      python-versions: '["3.11", "3.13", "3.14"]'
+      installer: uv
       lint-command: "" # the old workflow ran no linter
       # check_versions.sh: pyproject.toml and both package.json files have the same version
       test-command: |

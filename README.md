@@ -37,12 +37,13 @@ nog geen virtualenv of gecompileerde css is) en start daarna de server op
 http://local.onroerenderfgoed.be:6543 (die hostname moet in je `/etc/hosts`
 naar `127.0.0.1` wijzen).
 
-`mise run setup` zet de volledige backend + frontend op: de virtualenv met de
-dependencies uit `requirements-dev.txt`, pyoes zelf editable geïnstalleerd, de
-pre-commit hooks, en de frontend in `pyoes/static` (`yarn install` +
-`yarn compile-css`, wat `pyoes/static/css/app.css` genereert - die is
-git-ignored). `npm-packages/pyoes` wordt als `file:`-dependency mee
-geïnstalleerd; een aparte `yarn install` is daar niet nodig.
+`mise run setup` zet de volledige backend + frontend op: de virtualenv met
+`uv sync` (de gelockte dependencies incl. de `dev` group en pyoes zelf
+editable, zoals in CI), de pre-commit hooks, en de frontend in `pyoes/static`
+(`yarn install` + `yarn compile-css`, wat `pyoes/static/css/app.css`
+genereert - die is git-ignored). `npm-packages/pyoes` wordt als
+`file:`-dependency mee geïnstalleerd; een aparte `yarn install` is daar niet
+nodig.
 
 ### Vanaf een bestaande clone
 
@@ -72,8 +73,7 @@ binnen `mise run` en `mise exec`.
 - `mise run check-versions` - controleert of de versies in `pyproject.toml`,
   `npm-packages/pyoes/package.json` en `pyoes/static/package.json` gelijk
   zijn (dezelfde check als in CI)
-- `mise run pip-compile` - hergenereert de `requirements*.txt` uit
-  `pyproject.toml`
+- `mise run lock` - herberekent `uv.lock` uit `pyproject.toml`
 - `mise run build` - bouwt de wheel + sdist (`build:wheel` / `build:sdist`
   voor één van beide)
 - `mise run cleanup` - verwijdert alles wat `setup` aanmaakt (`.venv`,
@@ -81,17 +81,17 @@ binnen `mise run` en `mise exec`.
 
 `mise tasks` geeft altijd de volledige, actuele lijst.
 
-### Requirements updaten
+### Dependencies beheren met uv
 
-De dependencies staan in `pyproject.toml`. Pas ze daar aan en draai daarna
-`mise run pip-compile` om `requirements.txt` (runtime),
-`requirements-ci.txt` en `requirements-dev.txt` (beide de `dev` extra)
-opnieuw te genereren met uv. pyoes gebruikt enkel publieke PyPI packages, dus
-hiervoor is geen VPN of interne index nodig.
-
-uv behoudt bestaande pins en verhoogt enkel wat nodig is. Wil je echt alles naar
-de hoogste versies updaten, voeg dan `--upgrade` toe aan het uv-commando in
-`scripts/pip_compile.sh`.
+- Dependencies staan in `pyproject.toml`: runtime dependencies onder
+  `[project] dependencies`, ontwikkel/CI-tools in de `dev` dependency group.
+  pyoes gebruikt enkel publieke PyPI packages, dus er is geen VPN of interne
+  index nodig.
+- `uv.lock` wordt gecommit en pint de ontwikkel- en CI-omgeving. Voor projecten
+  die pyoes als library gebruiken telt enkel `pyproject.toml`.
+- Na een wijziging in `pyproject.toml`: `mise run lock` (= `uv lock`). Eén
+  package updaten: `uv lock --upgrade-package <naam>`. CI draait
+  `uv sync --locked` en faalt als `uv.lock` niet meer klopt met `pyproject.toml`.
 
 ## Documentatie
 
@@ -99,10 +99,9 @@ More information about this library can be found in the `docs` folder. These can
 be build using [Sphinx](http://sphinx-doc.org).
 
 ```sh
-# activate your virtual env
-pip install -r requirements-dev.txt
+uv sync  # installs Sphinx (dev group)
 cd docs
-make html
+uv run make html
 # You can also build a pdf, provided you have the correct latex toolchain installed.
-make latexpdf
+uv run make latexpdf
 ```

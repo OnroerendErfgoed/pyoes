@@ -13,7 +13,7 @@
 #   mise run server  # start the demo server on http://local.onroerenderfgoed.be:6543
 
 [tools]
-python = "3.11"
+python = "3.12"
 uv = "latest"
 node = "22"
 yarn = "1.22.22"
@@ -56,9 +56,9 @@ run = [
 description = "Check that the pyproject and both package.json versions match (same check as CI)"
 run = "bash check_versions.sh"
 
-[tasks."pip-compile"]
-description = "Recompile the requirements*.txt files from pyproject.toml"
-run = "bash scripts/pip_compile.sh"
+[tasks.lock]
+description = "Recompute uv.lock from pyproject.toml"
+run = "uv lock"
 
 # ===========================================================================
 #  Build (wheel / sdist)
@@ -84,32 +84,20 @@ run = "uv build --sdist"
 description = "Set up the backend (Python) development environment"
 depends = [
     "setup:backend:dependencies",
-    "setup:backend:package",
     "setup:backend:pre-commit",
 ]
 alias = "sb"
 
 [tasks."setup:backend:dependencies"]
-# mise auto-creates and activates .venv (see the [env] block above), so uv
-# installs straight into it. `uv pip sync` prunes everything not in the file
-# (including pip itself), so we re-add pip/setuptools afterwards - that way a
-# plain `pip list` / `pip install` in the activated venv works as expected.
-description = "Install the python dependencies into the virtualenv"
-run = [
-    "uv pip sync requirements-dev.txt",
-    "uv pip install pip setuptools",
-]
-hide = true
-
-[tasks."setup:backend:package"]
-# Installs pyoes editable, plus any core dependencies that are not pinned in
-# requirements-dev.txt - same as CI's `pip install -e .` step.
+# mise auto-creates and activates .venv (see the [env] block above), which is
+# also the project environment uv syncs into. `uv sync` installs the locked
+# dependencies from uv.lock (incl. the dev group) plus pyoes itself
+# (editable), same as CI.
 # HATCH_BUILD_NO_HOOKS matches CI (pyoes has no build hooks today, but the flag
 # keeps the editable install independent of any hook added later).
-description = "Install the pyoes package itself (editable)"
+description = "Install the python dependencies and pyoes into the virtualenv"
 env = { HATCH_BUILD_NO_HOOKS = "true" }
-run = "uv pip install -e ."
-depends = ["setup:backend:dependencies"]
+run = "uv sync"
 hide = true
 
 [tasks."setup:backend:pre-commit"]
