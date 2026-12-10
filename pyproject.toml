@@ -10,7 +10,7 @@ authors = [
     { name = "Flanders Heritage Agency", email = "ict@onroerenderfgoed.be" },
 ]
 description = "pyoes"
-requires-python = ">=3.10,<=3.13"
+requires-python = ">=3.10"
 keywords = ["pyramid", "sass", "compass", "style", "css", "jinja2", "templates"]
 classifiers = [
     "Programming Language :: Python",
@@ -24,12 +24,11 @@ dependencies = [
     "pyramid-jinja2>=2.10"
 ]
 
-[project.optional-dependencies]
-
+[dependency-groups]
 dev = [
-    "coveralls==3.3.1",
     "oe-sphinx-theme==0.4.0",
-    "pep8==1.7.1",
+    # same version as the ruff hook in .pre-commit-config.yaml
+    "ruff==0.17.6",
     "pytest==7.4.3",
     "pytest-cov==4.1.0",
     "Sphinx==7.1.2",
@@ -53,6 +52,28 @@ pyoes = "pyoes.scaffolds:PyoesTemplate"
 pyoesAdmin = "pyoes.scaffolds:PyoesAdminTemplate"
 pyoesProces = "pyoes.scaffolds:PyoesProcesTemplate"
 
-[tool.hatch.metadata]
-# This allows us to use github links as dependencies
-allow-direct-references = true
+[tool.coverage.report]
+omit = [
+    "pyoes/scripts/*",
+    "pyoes/scaffolds/*",
+    "pyoes/views.py",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["pyoes", "tests"]
+case-sensitive = true
+force-single-line = true
+order-by-type = false
+
+[tool.ruff.format]
+docstring-code-format = true

@@ -107,9 +107,7 @@ mogelijkheden wil krijgen, kun je best de demo toepassing installeren.
 
     $ git clone https://github.com/OnroerendErfgoed/pyoes pyoes_demo
     $ cd pyoes_demo
-    $ mkvirtualenv pyoes_demo
-    $ python setup.py develop
-    $ pip install -r requirements-dev.txt
+    $ uv sync
 
 Om het makkelijk te maken om de demo-toepassing te draaien naast een toepassing
 die je aan het ontwikkelen bent, draait deze op poort `6555` en niet op poort 
@@ -117,7 +115,7 @@ die je aan het ontwikkelen bent, draait deze op poort `6555` en niet op poort
 
 .. code-block:: bash
 
-    $ pserve development.ini
+    $ uv run pserve development.ini
 
 Deze toepassing heeft een aantal eigen templates en stylesheets die als 
 inspiratie kunnen dienen. De templates kun je vinden in :file:`pyoes/templates`, 
