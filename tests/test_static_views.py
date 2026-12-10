@@ -5,7 +5,6 @@ from pyramid.response import FileResponse
 
 
 class StaticViewTests(unittest.TestCase):
-
     def _get_static_view(self, request):
         from pyoes.static_views import StaticView
 

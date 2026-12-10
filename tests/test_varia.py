@@ -8,7 +8,6 @@ from pyoes import includeme
 
 
 class TestIncludeMe:
-
     def test_includeme(self):
         config = testing.setUp()
         includeme(config)
