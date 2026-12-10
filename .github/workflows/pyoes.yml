@@ -19,7 +19,7 @@ jobs:
       runs-on: ubuntu-latest # public repo: no self-hosted runners
       python-versions: '["3.11", "3.13", "3.14"]'
       installer: uv
-      lint-command: "" # the old workflow ran no linter
+      lint-command: ruff check --output-format=github && ruff format --check
       # check_versions.sh: pyproject.toml and both package.json files have the same version
       test-command: |
         ./check_versions.sh
