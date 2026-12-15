@@ -2,33 +2,30 @@
 {% set home_link = home_link|default('/') -%}
 {% set header_links = header_links|default([]) -%}
 {% set header_context = header_context|default('Onroerend Erfgoed') -%}
-{% set breadcrumbs = breadcrumbs|default([]) -%}
+{% set active_main_nav = active_main_nav|default('home') -%}
+{% set main_nav = main_nav|default([]) -%}
+{% set dropdown_main_nav = dropdown_main_nav|default([]) -%}
+
+{# default breadcrumb: Home > active main_nav item (current page); set breadcrumbs for deeper pages #}
+{% set crumbs = namespace(items=[]) -%}
+{% if active_main_nav != 'home' -%}
+  {% for item in main_nav if item[0] == active_main_nav -%}
+    {% set crumbs.items = [(item[1]|striptags, None)] -%}
+  {% endfor -%}
+  {% for id, caption, submenu in dropdown_main_nav -%}
+    {% for sub in submenu if sub[0] == active_main_nav -%}
+      {% set crumbs.items = [(sub[1]|striptags, None)] -%}
+    {% endfor -%}
+  {% endfor -%}
+{% endif -%}
+{% set breadcrumbs = breadcrumbs|default(crumbs.items) -%}
 
 <!-- breadcrumb -->
 {% block breadcrumb scoped %}
+  {% from 'pyoes/macros.jinja2' import render_breadcrumbs %}
   <div class="oe-breadcrumb">
     <div class="vl-layout">
-      <nav class="vl-breadcrumb" aria-label="U bent hier:">
-        <ol class="vl-breadcrumb__list">
-          <li class="vl-breadcrumb__list__item">
-            <span class="vl-breadcrumb__list__item__separator" aria-hidden="true"></span>
-            <a class="vl-breadcrumb__list__item__cta oe-breadcrumb__home" href="{{ home_link }}">
-              <span class="vl-vi vl-vi-places-home" aria-hidden="true"></span>
-              <span>Home</span>
-            </a>
-          </li>
-          {% for caption, href in breadcrumbs %}
-            <li class="vl-breadcrumb__list__item{{ ' vl-breadcrumb__list__item--deactivated' if not href else '' }}">
-              <span class="vl-breadcrumb__list__item__separator" aria-hidden="true"></span>
-              {% if href %}
-                <a class="vl-breadcrumb__list__item__cta" href="{{ href }}">{{ caption }}</a>
-              {% else %}
-                <span class="vl-breadcrumb__list__item__cta" aria-current="page">{{ caption }}</span>
-              {% endif %}
-            </li>
-          {% endfor %}
-        </ol>
-      </nav>
+      {{ render_breadcrumbs(breadcrumbs, home_link) }}
       {% block breadcrumb_actions scoped %}{% endblock %}
     </div>
   </div>
@@ -64,9 +61,6 @@
 
 <!-- navigation -->
 {% block main_nav %}
-  {% set active_main_nav = active_main_nav|default('home') -%}
-  {% set main_nav = main_nav|default([]) -%}
-  {% set dropdown_main_nav = dropdown_main_nav|default([]) -%}
   {% set nav_actions = nav_actions|default([]) -%}
   {% set has_nav = main_nav|rejectattr('0', 'equalto', 'home')|list or dropdown_main_nav or header_links or nav_actions -%}
   {% if has_nav %}

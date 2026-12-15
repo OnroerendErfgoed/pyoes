@@ -202,3 +202,49 @@ class TestHeaderBand:
     def test_no_header_links_group_without_links(self, environment):
         html = self.render(environment, main_nav=[("info", "Info", "/info")])
         assert "oe-navigation__header-links" not in html
+
+    def test_breadcrumb_follows_active_main_nav(self, environment):
+        html = self.render(
+            environment,
+            active_main_nav="info",
+            main_nav=[("home", "Home", "/"), ("info", "<b>Info</b>", "/info")],
+        )
+        crumb = '<span class="vl-breadcrumb__list__item__cta" aria-current="page">Info</span>'
+        assert crumb in html
+
+    def test_breadcrumb_follows_active_dropdown_item(self, environment):
+        html = self.render(
+            environment,
+            active_main_nav="help",
+            dropdown_main_nav=[("more", "More", [("help", "Help", "/help")])],
+        )
+        assert 'aria-current="page">Help</span>' in html
+
+    @pytest.mark.parametrize("active", ["home", "unknown"])
+    def test_breadcrumb_only_home(self, environment, active):
+        html = self.render(
+            environment,
+            active_main_nav=active,
+            main_nav=[("home", "Home", "/"), ("info", "Info", "/info")],
+        )
+        assert "vl-breadcrumb__list__item--deactivated" not in html
+
+    def test_explicit_breadcrumbs_win(self, environment):
+        html = self.render(
+            environment,
+            active_main_nav="info",
+            main_nav=[("info", "Info", "/info")],
+            breadcrumbs=[("Info", "/info"), ("Detail", None)],
+        )
+        assert '<a class="vl-breadcrumb__list__item__cta" href="/info">Info</a>' in html
+        assert 'aria-current="page">Detail</span>' in html
+        assert 'aria-current="page">Info</span>' not in html
+
+    def test_breadcrumb_macro(self, environment):
+        html = environment.from_string(
+            "{% from 'pyoes/macros.jinja2' import render_breadcrumbs %}"
+            "{{ render_breadcrumbs([('A', '/a'), ('B', None)], '/app/') }}"
+        ).render()
+        assert 'oe-breadcrumb__home" href="/app/"' in html
+        assert 'href="/a">A</a>' in html
+        assert 'aria-current="page">B</span>' in html

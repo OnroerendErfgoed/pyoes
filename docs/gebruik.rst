@@ -90,8 +90,12 @@ menu onder de titel en duwt de inhoud naar beneden (zonder JavaScript, met
 (``main_nav``, ``header_links`` en ``nav_actions``) staat een dunne scheidingslijn.
 
 Boven de band staat een breadcrumb die altijd begint met Home (``home_link``).
-Extra niveaus geef je mee met ``breadcrumbs``, een lijst van paren van een label
-en een URL. Gebruik ``None`` als URL voor de huidige pagina. Met
+Standaard volgt daarop het actieve item uit ``main_nav`` (of ``dropdown_main_nav``)
+als huidige pagina, op basis van ``active_main_nav``. Voor diepere pagina's geef
+je zelf ``breadcrumbs`` mee, een lijst van paren van een label en een URL.
+Gebruik ``None`` als URL voor de huidige pagina. De macro
+``render_breadcrumbs(breadcrumbs, home_link)`` uit :file:`pyoes/macros.jinja2`
+kun je ook los gebruiken. Met
 ``{% block breadcrumb %}{% endblock %}`` verberg je de breadcrumb. In
 ``{% block breadcrumb_actions %}`` zet je inhoud rechts in de breadcrumbbalk,
 bijvoorbeeld een zoekveld.
