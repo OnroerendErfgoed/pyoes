@@ -65,13 +65,7 @@
 <!-- navigation -->
 {% block main_nav %}
   {% set active_main_nav = active_main_nav|default('home') -%}
-  {% set default_main_nav = [
-    ('home', 'Home', '/'),
-    ('zoeken', 'Zoeken', '/'),
-    ('vinden', 'Vinden', '/')
-    ]
-    -%}
-  {% set main_nav = main_nav|default(default_main_nav) -%}
+  {% set main_nav = main_nav|default([]) -%}
   {% set dropdown_main_nav = dropdown_main_nav|default([]) -%}
   {% set nav_actions = nav_actions|default([]) -%}
   {% set has_nav = main_nav|rejectattr('0', 'equalto', 'home')|list or dropdown_main_nav or header_links or nav_actions -%}

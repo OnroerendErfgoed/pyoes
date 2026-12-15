@@ -78,7 +78,8 @@ class TestHeaderNavActions:
             '{% extends "pyoes/header.jinja2" %}'
             "{% block nav_actions %}<button>Help</button>{% endblock %}"
         )
-        assert "<button>Help</button>" in template.render()
+        html = template.render(main_nav=[("info", "Info", "/info")])
+        assert "<button>Help</button>" in html
 
     def test_mobile_menu(self, environment):
         html = environment.get_template("pyoes/header.jinja2").render(
@@ -154,6 +155,9 @@ class TestHeaderBand:
             '{% extends "pyoes/header.jinja2" %}' "{% block breadcrumb %}{% endblock %}"
         )
         assert "vl-breadcrumb" not in template.render()
+
+    def test_no_nav_by_default(self, environment):
+        assert "oe-navigation" not in self.render(environment)
 
     def test_no_nav_when_only_home(self, environment):
         html = self.render(environment, main_nav=[("home", "Home", "/")])

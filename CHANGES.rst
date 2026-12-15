@@ -8,6 +8,7 @@ Unreleased
 - Maak de invoervelden van het reactieformulier paginabreed met Webuniversum block-modifiers.
 - Toon artikel en zijbalk op medium en kleinere schermen over de volledige breedte.
 - Nieuwe header: paarse band (Webuniversum ``vl-application-header--themed``) met contextlabel en titel, ``main_nav`` als tabs onder de titel, ``header_links`` rechts naast de titel, een breadcrumbbalk (``vl-breadcrumb``, met ``breadcrumb_actions`` block) erboven en een witte pagina-achtergrond (mijn_erkenning#1038).
+- ``main_nav`` is standaard leeg (geen voorbeeldlinks Zoeken/Vinden meer).
 - Verwijder de ``.panel`` styling (rand, padding, witte achtergrond); deel inhoud in met het Webuniversum grid (``vl-grid``/``vl-col--*``). ``.oe-heading`` werkt nu ook buiten een panel.
 
 0.27.0 (13-11-2026)

@@ -1,15 +1,3 @@
-body {
-  background: $body-bg;
-
-  > .vl-page {
-    background: inherit;
-  }
-
-  .vl-sidebar-header {
-    background: $white;
-  }
-}
-
 // Detail page heading: title with URI below
 .oe-heading {
   margin-bottom: $vl-spacing-medium;
