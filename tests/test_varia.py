@@ -90,6 +90,71 @@ class TestHeaderNavActions:
         assert '<summary class="oe-navigation__toggle">' in html
         assert 'vl-vi-menu" aria-hidden="true"' in html
         assert "oe-navigation__header-link" in html
-        assert html.count('href="/external"') == 2
+        assert html.count('href="/external"') == 1
         assert 'href="/help"' in html
         assert 'href="/contact"' in html
+
+
+class TestHeaderBand:
+
+    @pytest.fixture
+    def environment(self):
+        return Environment(
+            loader=PackageLoader("pyoes", "templates"),
+            undefined=StrictUndefined,
+            autoescape=True,
+        )
+
+    def render(self, environment, **context):
+        return environment.get_template("pyoes/header.jinja2").render(**context)
+
+    def test_themed_band_with_context_and_title(self, environment):
+        html = self.render(
+            environment, active_title="Mijn erkenning", home_link="/app/"
+        )
+        assert "vl-application-header--themed oe-header" in html
+        assert '<p class="oe-header__context">Onroerend Erfgoed</p>' in html
+        assert '<a class="vl-link" href="/app/">Mijn erkenning</a>' in html
+
+    def test_context_can_be_changed_or_hidden(self, environment):
+        assert "Andere context" in self.render(
+            environment, header_context="Andere context"
+        )
+        assert "oe-header__context" not in self.render(environment, header_context=None)
+
+    def test_home_moves_to_breadcrumb(self, environment):
+        html = self.render(
+            environment,
+            home_link="/app/",
+            main_nav=[("home", "Home", "/app/"), ("info", "Info", "/app/info")],
+        )
+        assert 'class="vl-breadcrumb"' in html
+        assert 'oe-breadcrumb__home" href="/app/">' in html
+        assert "vl-vi-places-home" in html
+        assert 'href="/app/info">Info</a>' in html
+        assert html.count('href="/app/"') == 2  # title and breadcrumb only
+
+    def test_breadcrumbs(self, environment):
+        html = self.render(
+            environment,
+            breadcrumbs=[("Dossiers", "/dossiers"), ("Dossier 6", None)],
+        )
+        assert (
+            '<a class="vl-breadcrumb__list__item__cta" href="/dossiers">Dossiers</a>'
+            in html
+        )
+        assert "vl-breadcrumb__list__item--deactivated" in html
+        assert (
+            '<span class="vl-breadcrumb__list__item__cta" aria-current="page">Dossier 6</span>'
+            in html
+        )
+
+    def test_breadcrumb_block_override(self, environment):
+        template = environment.from_string(
+            '{% extends "pyoes/header.jinja2" %}' "{% block breadcrumb %}{% endblock %}"
+        )
+        assert "vl-breadcrumb" not in template.render()
+
+    def test_no_nav_when_only_home(self, environment):
+        html = self.render(environment, main_nav=[("home", "Home", "/")])
+        assert "oe-navigation" not in html

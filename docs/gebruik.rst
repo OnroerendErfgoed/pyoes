@@ -73,6 +73,25 @@ Deze lijst bevat paren van een label en een URL en is standaard leeg:
         ('Help', request.route_path('help'))
     ] -%}
 
+De header toont een paarse band met een klein contextlabel boven de titel
+(``header_context``, standaard ``'Onroerend Erfgoed'``; zet op ``None`` om het
+te verbergen) en de navigatie rechts. Het ``home``-item uit ``main_nav`` wordt
+niet in de band getoond: home is bereikbaar via de titel en de breadcrumb.
+Andere links uit ``header_links`` staan mee in de navigatie.
+
+Boven de band staat een breadcrumb die altijd begint met Home (``home_link``).
+Extra niveaus geef je mee met ``breadcrumbs``, een lijst van paren van een label
+en een URL. Gebruik ``None`` als URL voor de huidige pagina. Met
+``{% block breadcrumb %}{% endblock %}`` verberg je de breadcrumb.
+
+.. code-block:: jinja
+
+    {% set header_context = 'Onroerend Erfgoed' -%}
+    {% set breadcrumbs = [
+        ('Dossiers', request.route_path('dossiers')),
+        ('Van Humbeeck, Astrid', None)
+    ] -%}
+
 ``login_nav`` en ``login_sub_nav`` worden niet meer gebruikt. De navigatie
 toont geen aanmeldlinks of accountmenu op basis van de aangemelde gebruiker.
 

@@ -121,7 +121,7 @@ def test_home_links_to_all_demo_pages(app):
 @pytest.mark.parametrize(
     "path, active_href",
     [
-        ("/", "/"),
+        ("/", None),  # home lives in title and breadcrumb, not in the nav
         ("/typo", "/typo"),
         ("/article", "/article"),
         ("/burgerprofielv5", "/burgerprofielv5"),

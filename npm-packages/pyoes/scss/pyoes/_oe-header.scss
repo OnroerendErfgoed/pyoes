@@ -1,30 +1,85 @@
-.vl-application-header {
+// Breadcrumb row above the application header (WU vl-breadcrumb)
+.oe-breadcrumb {
   background: $white;
-  .vl-application-header__row {
-    margin-bottom: 0;
+
+  .vl-breadcrumb__list {
+    min-height: 4.3rem;
+    padding: $vl-spacing-xxsmall 0;
   }
-  .vl-title {
-    @extend .vl-title--h2;
-    @extend .vl-u-spacer-bottom--xxsmall;
+
+  .vl-breadcrumb__list__item__cta,
+  .vl-breadcrumb__list__item__cta:visited {
+    display: inline-flex;
+    align-items: center;
+    gap: $vl-spacing-xxsmall;
+    color: $vl-text-color;
+    text-decoration: none;
+
+    &:is(a):hover,
+    &:is(a):focus {
+      color: $vl-action-color;
+      text-decoration: underline;
+    }
+  }
+
+  .vl-vi::before {
+    font-size: 1.2rem;
+  }
+}
+
+// Application header: themed band with context, title and navigation (WU vl-application-header--themed)
+.oe-header {
+  --vl-theme-fg-color: #{$white};
+
+  .oe-header__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $vl-spacing-small $vl-spacing-normal;
+    min-height: 11rem;
+    padding: $vl-spacing-normal 0;
+  }
+
+  .oe-header__content {
+    min-width: 0;
+  }
+
+  .oe-header__context {
+    margin-bottom: $vl-spacing-xxsmall;
+    font-size: $vl-base-font-size--xsmall;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .vl-title.oe-header__title {
+    margin: 0;
+    font-size: 3.2rem;
+    font-weight: 500;
+    line-height: 1.2;
 
     a {
-      color: inherit;
+      text-decoration: none;
+
+      &:hover,
+      &:focus {
+        text-decoration: underline;
+      }
     }
+  }
+
+  a:focus-visible,
+  summary:focus-visible {
+    outline: 0.2rem solid $white;
+    outline-offset: 0.2rem;
   }
 }
 
 .oe-navigation {
   position: relative;
   z-index: 40;
-  background: $mid-purple;
-
-  > .vl-layout {
-    min-width: 0;
-  }
-
-  &__header-link {
-    display: none;
-  }
+  min-width: 0;
 
   &__menu {
     > .oe-navigation__toggle {
@@ -44,13 +99,18 @@
     }
   }
 
+  .vl-application-header__sub {
+    gap: $vl-spacing-small;
+  }
+
   .vl-application-header__sub-row {
-    margin-top: 0;
-    margin-bottom: 0;
+    margin: 0;
   }
 
   .vl-application-header__sub__actions {
     flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0 $vl-spacing-small;
   }
 
   .vl-link-list {
@@ -59,26 +119,26 @@
 
   .vl-link,
   summary {
-    padding: 1.2rem $vl-spacing-small;
+    padding: $vl-spacing-xxsmall 0;
     color: $white;
     line-height: 1.5;
     text-decoration: none;
+    text-underline-offset: 0.4rem;
     overflow-wrap: anywhere;
     cursor: pointer;
   }
 
-  .vl-link > .vl-vi::before {
-    vertical-align: top;
-  }
-
   .vl-link:hover,
   .vl-link:focus-visible,
-  .vl-link[aria-current="page"],
   summary:not(.oe-navigation__toggle):hover,
-  summary:not(.oe-navigation__toggle):focus-visible,
-  details[open]:not(.oe-navigation__menu) > summary {
-    background: $very-dark-purple;
-    color: $white;
+  summary:not(.oe-navigation__toggle):focus-visible {
+    text-decoration: underline;
+    text-decoration-thickness: 0.1rem;
+  }
+
+  .vl-link[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-thickness: 0.2rem;
   }
 
   summary {
@@ -93,7 +153,6 @@
 
     > .vl-vi {
       font-size: 0.8em;
-      opacity: 0.6;
     }
   }
 
@@ -106,21 +165,23 @@
 
     > .vl-link-list {
       position: absolute;
+      right: 0;
       z-index: 1;
       min-width: 100%;
       width: max-content;
       max-width: min(32rem, calc(100vw - #{2 * $vl-spacing-small}));
-      background: $mid-purple;
+      padding: $vl-spacing-xxsmall 0;
+      background: $dark-purple;
 
       .vl-link-list__item {
         padding-bottom: 0;
         margin-bottom: 0;
       }
-    }
-  }
 
-  &__actions {
-    margin-left: auto;
+      .vl-link {
+        padding: $vl-spacing-xxsmall $vl-spacing-small;
+      }
+    }
   }
 }
 
@@ -131,9 +192,19 @@
   flex: 1;
   align-items: center;
 }
+
 @include respond-to(small) {
-  .vl-application-header__actions {
-    display: none;
+  .oe-header {
+    .oe-header__row {
+      flex-direction: column;
+      align-items: stretch;
+      min-height: 0;
+      padding: $vl-spacing-small;
+    }
+
+    .vl-title.oe-header__title {
+      font-size: 2.4rem;
+    }
   }
 
   .oe-navigation {
@@ -145,7 +216,6 @@
 
         > .vl-vi {
           font-size: 1em;
-          opacity: 1;
         }
       }
 
@@ -161,10 +231,7 @@
       align-items: stretch;
       width: 100%;
       padding: 0;
-    }
-
-    &__header-link {
-      display: block;
+      gap: 0;
     }
 
     .vl-application-header__sub__action {
@@ -178,14 +245,12 @@
       position: static;
       width: auto;
       max-width: none;
+      padding: 0;
+      background: transparent;
 
-      > .vl-link-list__item {
-        padding-left: $vl-spacing-small;
+      .vl-link {
+        padding-right: 0;
       }
-    }
-
-    &__actions {
-      margin-left: 0;
     }
   }
 }

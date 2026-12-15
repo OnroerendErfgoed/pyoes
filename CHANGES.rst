@@ -7,6 +7,8 @@ Unreleased
 - Toon reacties op de artikelpagina compacter met Webuniversum tekst- en spacingclasses.
 - Maak de invoervelden van het reactieformulier paginabreed met Webuniversum block-modifiers.
 - Toon artikel en zijbalk op medium en kleinere schermen over de volledige breedte.
+- Nieuwe header: paarse band (Webuniversum ``vl-application-header--themed``) met contextlabel, titel en rechts uitgelijnde navigatie, een breadcrumbbalk (``vl-breadcrumb``) erboven en een witte pagina-achtergrond (mijn_erkenning#1038).
+- Verwijder de ``.panel`` styling (rand, padding, witte achtergrond); deel inhoud in met het Webuniversum grid (``vl-grid``/``vl-col--*``). ``.oe-heading`` werkt nu ook buiten een panel.
 
 0.27.0 (13-11-2026)
 ===================
