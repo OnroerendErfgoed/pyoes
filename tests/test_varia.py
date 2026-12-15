@@ -185,3 +185,20 @@ class TestHeaderBand:
         )
         html = template.render()
         assert html.index('<form role="search">') < html.index("<header")
+
+    def test_mobile_panel(self, environment):
+        html = self.render(
+            environment,
+            active_title="Inventaris",
+            main_nav=[("erfgoedobjecten", "Erfgoedobject", "/eo")],
+            header_links=[("Downloads", "/downloads", "Ga naar de downloads")],
+        )
+        assert "oe-navigation__toggle-close" in html
+        assert "vl-vi-close" in html
+        assert "oe-navigation__panel-header" not in html
+        assert html.count("Inventaris") == 1  # title is not repeated in the menu
+        assert "oe-navigation__header-links" in html
+
+    def test_no_header_links_group_without_links(self, environment):
+        html = self.render(environment, main_nav=[("info", "Info", "/info")])
+        assert "oe-navigation__header-links" not in html

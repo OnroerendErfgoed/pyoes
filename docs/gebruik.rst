@@ -84,6 +84,11 @@ Hergebruik) staan de links uit ``header_links`` rechts naast de titel. Op kleine
 schermen zitten alle links in het menu. In de demo zie je dit met
 ``?header_links=1``.
 
+Op kleine schermen staat rechts van de titel een knop "Menu". Die opent het
+menu onder de titel en duwt de inhoud naar beneden (zonder JavaScript, met
+``<details>``); dezelfde knop wordt dan "Sluiten". Tussen de groepen
+(``main_nav``, ``header_links`` en ``nav_actions``) staat een dunne scheidingslijn.
+
 Boven de band staat een breadcrumb die altijd begint met Home (``home_link``).
 Extra niveaus geef je mee met ``breadcrumbs``, een lijst van paren van een label
 en een URL. Gebruik ``None`` als URL voor de huidige pagina. Met

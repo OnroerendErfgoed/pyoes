@@ -115,7 +115,8 @@ $oe-bp-above-small: $vl-bp-small + 1px;
   z-index: 40;
   min-width: 0;
 
-  &__header-link {
+  // mobile-only parts
+  &__header-links {
     display: none;
   }
 
@@ -273,8 +274,9 @@ $oe-bp-above-small: $vl-bp-small + 1px;
     .oe-header__row {
       padding: $vl-spacing-small;
 
+      // leave room for the "Menu"/"Sluiten" button
       &:has(+ .oe-navigation) {
-        padding-bottom: 0;
+        padding-right: 13rem;
       }
     }
 
@@ -287,27 +289,74 @@ $oe-bp-above-small: $vl-bp-small + 1px;
     }
   }
 
+  // Mobile menu (no JavaScript, <details>): a "Menu"/"Sluiten" button right of the title,
+  // the menu opens in the page flow below the title and pushes the content down
   .oe-navigation {
-    padding: 0 $vl-spacing-small $vl-spacing-xsmall;
+    position: static;
+    padding: 0 $vl-spacing-small;
 
-    &__header-link {
+    &__header-links {
       display: block;
+    }
+
+    // position the button relative to the header, not this <details> (beats `.oe-navigation details`)
+    .oe-navigation__menu {
+      position: static;
     }
 
     &__menu {
       > .oe-navigation__toggle {
+        position: absolute;
+        top: $vl-spacing-small;
+        right: $vl-spacing-small;
         display: flex;
-        justify-content: flex-end;
-        min-height: 4.4rem;
+        padding: $vl-spacing-xsmall $vl-spacing-small;
+        border: 0.1rem solid rgba($white, 0.6);
+        border-radius: $vl-form-border-radius;
+        font-weight: 500;
+        cursor: pointer;
 
-        > .vl-vi {
+        &:hover {
+          background: rgba($white, 0.15);
+        }
+
+        > span {
+          display: inline-flex;
+          align-items: center;
+          gap: $vl-spacing-xsmall;
+        }
+
+        .vl-vi {
           font-size: 1em;
         }
       }
 
-      &:not([open]) > .vl-application-header__sub {
-        display: none;
+      &:not([open]) {
+        > .vl-application-header__sub,
+        .oe-navigation__toggle-close {
+          display: none;
+        }
       }
+
+      &[open] {
+        padding-bottom: $vl-spacing-small;
+
+        .oe-navigation__toggle-open {
+          display: none !important;
+        }
+
+        > .vl-application-header__sub {
+          padding-top: $vl-spacing-xsmall;
+          border-top: 0.1rem solid rgba($white, 0.3);
+        }
+      }
+    }
+
+    // small divider between the groups (main nav, header links, nav actions)
+    .vl-application-header__sub-row:has(li) ~ .vl-application-header__sub-row:has(li) {
+      margin-top: $vl-spacing-xsmall;
+      padding-top: $vl-spacing-xsmall;
+      border-top: 0.1rem solid rgba($white, 0.3);
     }
 
     .vl-application-header__sub,
@@ -332,19 +381,23 @@ $oe-bp-above-small: $vl-bp-small + 1px;
 
       > .vl-link,
       > details > summary {
-        padding: $vl-spacing-xxsmall 0;
+        padding: $vl-spacing-xsmall $vl-spacing-small;
+        border-radius: $vl-form-border-radius;
+        font-size: 1.8rem;
+        font-weight: 700;
       }
 
       > .vl-link:hover,
       > .vl-link:focus-visible,
-      > .vl-link[aria-current="page"],
       > details > summary:hover {
-        text-decoration: underline;
+        background: rgba($white, 0.15);
       }
 
+      // active item: white box
       > .vl-link[aria-current="page"] {
-        text-decoration-thickness: 0.2rem;
-        text-underline-offset: 0.4rem;
+        // WU themed header sets `color: var(--vl-theme-fg-color) !important` on links
+        --vl-theme-fg-color: #{$primary-color};
+        background: $white;
       }
     }
 
@@ -352,11 +405,12 @@ $oe-bp-above-small: $vl-bp-small + 1px;
       position: static;
       width: auto;
       max-width: none;
-      padding: 0;
+      padding: 0 0 0 $vl-spacing-small;
       background: transparent;
 
       .vl-link {
-        padding-right: 0;
+        padding: $vl-spacing-xsmall $vl-spacing-small;
+        font-size: 1.6rem;
       }
     }
   }
