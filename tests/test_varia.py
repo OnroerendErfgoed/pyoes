@@ -90,7 +90,7 @@ class TestHeaderNavActions:
         assert '<summary class="oe-navigation__toggle">' in html
         assert 'vl-vi-menu" aria-hidden="true"' in html
         assert "oe-navigation__header-link" in html
-        assert html.count('href="/external"') == 1
+        assert html.count('href="/external"') == 2  # right of title + mobile menu
         assert 'href="/help"' in html
         assert 'href="/contact"' in html
 
@@ -158,3 +158,26 @@ class TestHeaderBand:
     def test_no_nav_when_only_home(self, environment):
         html = self.render(environment, main_nav=[("home", "Home", "/")])
         assert "oe-navigation" not in html
+
+    def test_header_links_right_of_title(self, environment):
+        html = self.render(
+            environment,
+            header_links=[("Downloads", "/downloads", "Ga naar de downloads")],
+        )
+        links = html.split('class="oe-header__links"')[1].split("</nav>")[0]
+        assert 'href="/downloads"' in links
+        assert (
+            'class="vl-application-header__sub__action oe-navigation__header-link"'
+            in html
+        )
+
+    def test_no_header_links_nav_without_links(self, environment):
+        assert "oe-header__links" not in self.render(environment)
+
+    def test_breadcrumb_actions_block(self, environment):
+        template = environment.from_string(
+            '{% extends "pyoes/header.jinja2" %}'
+            '{% block breadcrumb_actions %}<form role="search"></form>{% endblock %}'
+        )
+        html = template.render()
+        assert html.index('<form role="search">') < html.index("<header")

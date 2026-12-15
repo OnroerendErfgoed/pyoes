@@ -75,14 +75,21 @@ Deze lijst bevat paren van een label en een URL en is standaard leeg:
 
 De header toont een paarse band met een klein contextlabel boven de titel
 (``header_context``, standaard ``'Onroerend Erfgoed'``; zet op ``None`` om het
-te verbergen) en de navigatie rechts. Het ``home``-item uit ``main_nav`` wordt
-niet in de band getoond: home is bereikbaar via de titel en de breadcrumb.
-Andere links uit ``header_links`` staan mee in de navigatie.
+te verbergen). ``main_nav`` staat als tabs onder de titel. Het ``home``-item
+uit ``main_nav`` wordt niet getoond: home is bereikbaar via de titel en de
+breadcrumb.
+
+Enkel voor toepassingen die het nodig hebben (zoals inventaris met Downloads en
+Hergebruik) staan de links uit ``header_links`` rechts naast de titel. Op kleine
+schermen zitten alle links in het menu. In de demo zie je dit met
+``?header_links=1``.
 
 Boven de band staat een breadcrumb die altijd begint met Home (``home_link``).
 Extra niveaus geef je mee met ``breadcrumbs``, een lijst van paren van een label
 en een URL. Gebruik ``None`` als URL voor de huidige pagina. Met
-``{% block breadcrumb %}{% endblock %}`` verberg je de breadcrumb.
+``{% block breadcrumb %}{% endblock %}`` verberg je de breadcrumb. In
+``{% block breadcrumb_actions %}`` zet je inhoud rechts in de breadcrumbbalk,
+bijvoorbeeld een zoekveld.
 
 .. code-block:: jinja
 

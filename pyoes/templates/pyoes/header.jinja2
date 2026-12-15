@@ -29,6 +29,7 @@
           {% endfor %}
         </ol>
       </nav>
+      {% block breadcrumb_actions scoped %}{% endblock %}
     </div>
   </div>
 {% endblock %}
@@ -46,6 +47,20 @@
         <a class="vl-link" href="{{ home_link }}">{{ active_title }}</a>
       </h1>
     </div>
+
+    {% block header_links scoped %}
+      <!-- Links right of the title -->
+      {% if header_links %}
+        <nav class="oe-header__links" aria-label="Extra links">
+          <ul>
+            {% for text, href, title in header_links %}
+              <li><a class="vl-link" href="{{ href }}" target="_blank" rel="noopener" title="{{ title }}">{{ text }}</a></li>
+            {% endfor %}
+          </ul>
+        </nav>
+      {% endif %}
+    {% endblock %}
+  </div>
 
 <!-- navigation -->
 {% block main_nav %}
@@ -69,7 +84,7 @@
     </summary>
     <div class="vl-application-header__sub">
 
-      {# MAIN NAV: 'home' is reachable via the title and breadcrumb #}
+      {# MAIN NAV as tabs below the title; 'home' is reachable via the title and breadcrumb #}
       <div class="vl-application-header__sub-row vl-application-header__sub-actions">
       <ul class="vl-application-header__sub__actions">
         {% for item in main_nav %}
@@ -102,14 +117,12 @@
           {% endfor %}
       {% endif %}
 
-      {% block header_links scoped %}
-        <!-- Links in header -->
-        {% for text, href, title in header_links %}
-          <li class="vl-application-header__sub__action oe-navigation__header-link">
-            <a class="vl-link vl-link--block" href="{{ href }}" target="_blank" rel="noopener" title="{{ title }}">{{ text }}</a>
-          </li>
-        {% endfor %}
-      {% endblock %}
+      {# header_links: shown right of the title, repeated here for the mobile menu #}
+      {% for text, href, title in header_links %}
+        <li class="vl-application-header__sub__action oe-navigation__header-link">
+          <a class="vl-link vl-link--block" href="{{ href }}" target="_blank" rel="noopener" title="{{ title }}">{{ text }}</a>
+        </li>
+      {% endfor %}
       </ul>
       </div>
 
@@ -131,7 +144,6 @@
   {% endif %}
 {% endblock %}
 
-  </div>
   </div>
 </header>
 
