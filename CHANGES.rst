@@ -11,6 +11,9 @@ Unreleased
 - Breadcrumb standaard Home › actief ``main_nav``-item; diepere pagina's zetten zelf ``breadcrumbs``. Nieuwe macro ``render_breadcrumbs``.
 - Mobiel menu met "Menu"/"Sluiten"-knop naast de titel dat onder de titel openklapt, actief item als wit blok en een scheidingslijn tussen de groepen, zonder JavaScript.
 - De navigatie gebruikt eigen ``oe-navigation__*`` classes (``__content``, ``__group``, ``__list``, ``__item``) in plaats van ``vl-application-header__sub*``; het actieve item wordt enkel nog via ``aria-current`` gestyled (geen ``vl-link--bold`` meer).
+- Titels (``vl-title``) niet meer paars maar in de Webuniversum tekstkleur, zoals in het nieuwe ontwerp; paars blijft voor links en de header (mijn_erkenning#1038).
+- Minder ruimte tussen header en inhoud: de eerste ``vl-region`` krijgt 3rem in plaats van 6rem bovenaan (mijn_erkenning#1038).
+- ``.vl-sidebar-header`` krijgt opnieuw de standaard Webuniversum achtergrond (niet meer wit).
 - ``main_nav`` is standaard leeg (geen voorbeeldlinks Zoeken/Vinden meer).
 - Verwijder de ``.panel`` styling (rand, padding, witte achtergrond); deel inhoud in met het Webuniversum grid (``vl-grid``/``vl-col--*``). ``.oe-heading`` werkt nu ook buiten een panel.
 

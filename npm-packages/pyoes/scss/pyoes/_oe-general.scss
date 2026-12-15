@@ -1,3 +1,12 @@
+// Space between the header and the content: WU gives the first region 6rem
+.vl-main > .vl-region:first-child {
+  padding-top: $vl-spacing-medium;
+
+  @include respond-to(small) {
+    padding-top: $vl-spacing-normal;
+  }
+}
+
 // Detail page heading: title with URI below
 .oe-heading {
   margin-bottom: $vl-spacing-medium;
