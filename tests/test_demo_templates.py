@@ -139,7 +139,6 @@ def test_header_highlights_current_page(app, path, active_href):
         def __init__(self):
             super().__init__()
             self.active_links = []
-            self.bold_links = []
 
         def handle_starttag(self, tag, attrs):
             if tag != "a":
@@ -147,14 +146,11 @@ def test_header_highlights_current_page(app, path, active_href):
             attributes = dict(attrs)
             if attributes.get("aria-current") == "page":
                 self.active_links.append(attributes["href"])
-            if "vl-link--bold" in attributes.get("class", "").split():
-                self.bold_links.append(attributes["href"])
 
     parser = NavigationParser()
     parser.feed(response.text)
     expected = [active_href] if active_href is not None else []
     assert parser.active_links == expected
-    assert parser.bold_links == expected
 
 
 def test_only_retained_demo_routes_are_registered(app):

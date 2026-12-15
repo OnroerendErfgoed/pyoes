@@ -10,6 +10,7 @@ Unreleased
 - Nieuwe header: paarse band (Webuniversum ``vl-application-header--themed``) met contextlabel en titel, ``main_nav`` als tabs onder de titel, ``header_links`` rechts naast de titel, een breadcrumbbalk (``vl-breadcrumb``, met ``breadcrumb_actions`` block) erboven en een witte pagina-achtergrond (mijn_erkenning#1038).
 - Breadcrumb standaard Home › actief ``main_nav``-item; diepere pagina's zetten zelf ``breadcrumbs``. Nieuwe macro ``render_breadcrumbs``.
 - Mobiel menu met "Menu"/"Sluiten"-knop naast de titel dat onder de titel openklapt, actief item als wit blok en een scheidingslijn tussen de groepen, zonder JavaScript.
+- De navigatie gebruikt eigen ``oe-navigation__*`` classes (``__content``, ``__group``, ``__list``, ``__item``) in plaats van ``vl-application-header__sub*``; het actieve item wordt enkel nog via ``aria-current`` gestyled (geen ``vl-link--bold`` meer).
 - ``main_nav`` is standaard leeg (geen voorbeeldlinks Zoeken/Vinden meer).
 - Verwijder de ``.panel`` styling (rand, padding, witte achtergrond); deel inhoud in met het Webuniversum grid (``vl-grid``/``vl-col--*``). ``.oe-heading`` werkt nu ook buiten een panel.
 

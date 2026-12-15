@@ -110,10 +110,10 @@ $oe-bp-above-small: $vl-bp-small + 1px;
   }
 }
 
+// Main navigation: tabs below the title on desktop, a <details> menu on mobile
 .oe-navigation {
   position: relative;
   z-index: 40;
-  min-width: 0;
 
   // mobile-only parts
   &__header-links {
@@ -130,28 +130,18 @@ $oe-bp-above-small: $vl-bp-small + 1px;
     }
   }
 
-  .vl-application-header__sub,
-  .vl-application-header__sub-row,
-  .vl-application-header__sub__action {
-    &::before {
-      display: none;
-    }
-  }
-
-  .vl-application-header__sub {
+  &__content {
+    display: flex;
+    align-items: center;
     gap: $vl-spacing-normal;
   }
 
-  .vl-application-header__sub-row {
-    margin: 0;
-  }
-
-  .vl-application-header__sub__actions {
+  &__list {
+    display: flex;
     flex-wrap: wrap;
-    gap: 0 $vl-spacing-normal;
   }
 
-  .oe-navigation__actions {
+  &__actions {
     margin-left: auto;
   }
 
@@ -221,12 +211,8 @@ $oe-bp-above-small: $vl-bp-small + 1px;
 // Tabs (desktop only; the mobile menu is a plain list)
 @media screen and (min-width: $oe-bp-above-small) {
   .oe-navigation {
-    .vl-application-header__sub__actions {
-      gap: 0;
-    }
-
     // align the outer tabs' text with the title and the header links
-    .vl-application-header__sub-actions {
+    .oe-navigation__main {
       margin-left: -$vl-spacing-xsmall;
     }
 
@@ -234,7 +220,7 @@ $oe-bp-above-small: $vl-bp-small + 1px;
       margin-right: -$vl-spacing-xsmall;
     }
 
-    .vl-application-header__sub__action {
+    .oe-navigation__item {
       > .vl-link,
       > details > summary {
         padding: 1.2rem $vl-spacing-xsmall;
@@ -252,8 +238,7 @@ $oe-bp-above-small: $vl-bp-small + 1px;
 
       // active tab: white, joined to the page below
       > .vl-link[aria-current="page"] {
-        // WU themed header sets `color: var(--vl-theme-fg-color) !important` on links
-        --vl-theme-fg-color: #{$primary-color};
+        color: $primary-color;
         background: $white;
         font-weight: 700;
       }
@@ -314,7 +299,6 @@ $oe-bp-above-small: $vl-bp-small + 1px;
         border: 0.1rem solid rgba($white, 0.6);
         border-radius: $vl-form-border-radius;
         font-weight: 500;
-        cursor: pointer;
 
         &:hover {
           background: rgba($white, 0.15);
@@ -332,7 +316,7 @@ $oe-bp-above-small: $vl-bp-small + 1px;
       }
 
       &:not([open]) {
-        > .vl-application-header__sub,
+        > .oe-navigation__content,
         .oe-navigation__toggle-close {
           display: none;
         }
@@ -342,43 +326,29 @@ $oe-bp-above-small: $vl-bp-small + 1px;
         padding-bottom: $vl-spacing-small;
 
         .oe-navigation__toggle-open {
-          display: none !important;
+          display: none;
         }
 
-        > .vl-application-header__sub {
+        > .oe-navigation__content {
           padding-top: $vl-spacing-xsmall;
           border-top: 0.1rem solid rgba($white, 0.3);
         }
       }
     }
 
+    &__content,
+    &__list {
+      display: block;
+    }
+
     // small divider between the groups (main nav, header links, nav actions)
-    .vl-application-header__sub-row:has(li) ~ .vl-application-header__sub-row:has(li) {
+    .oe-navigation__group:has(li) ~ .oe-navigation__group:has(li) {
       margin-top: $vl-spacing-xsmall;
       padding-top: $vl-spacing-xsmall;
       border-top: 0.1rem solid rgba($white, 0.3);
     }
 
-    .vl-application-header__sub,
-    .vl-application-header__sub-row,
-    .vl-application-header__sub__actions {
-      flex-direction: column;
-      align-items: stretch;
-      width: 100%;
-      padding: 0;
-      gap: 0;
-    }
-
-    .oe-navigation__actions {
-      margin-left: 0;
-    }
-
-    .vl-application-header__sub__action {
-      > .vl-link,
-      > details {
-        width: 100%;
-      }
-
+    .oe-navigation__item {
       > .vl-link,
       > details > summary {
         padding: $vl-spacing-xsmall $vl-spacing-small;
@@ -395,8 +365,7 @@ $oe-bp-above-small: $vl-bp-small + 1px;
 
       // active item: white box
       > .vl-link[aria-current="page"] {
-        // WU themed header sets `color: var(--vl-theme-fg-color) !important` on links
-        --vl-theme-fg-color: #{$primary-color};
+        color: $primary-color;
         background: $white;
       }
     }

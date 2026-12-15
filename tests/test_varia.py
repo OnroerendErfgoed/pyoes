@@ -170,10 +170,7 @@ class TestHeaderBand:
         )
         links = html.split('class="oe-header__links"')[1].split("</nav>")[0]
         assert 'href="/downloads"' in links
-        assert (
-            'class="vl-application-header__sub__action oe-navigation__header-link"'
-            in html
-        )
+        assert 'class="oe-navigation__item oe-navigation__header-link"' in html
 
     def test_no_header_links_nav_without_links(self, environment):
         assert "oe-header__links" not in self.render(environment)
