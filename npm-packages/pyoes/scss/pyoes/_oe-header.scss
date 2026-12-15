@@ -219,22 +219,43 @@ $oe-bp-above-small: $vl-bp-small + 1px;
 
 // Tabs (desktop only; the mobile menu is a plain list)
 @media screen and (min-width: $oe-bp-above-small) {
-  .oe-navigation .vl-application-header__sub__action {
-    > .vl-link,
-    > details > summary {
-      padding: 1.2rem 0 0.9rem;
-      border-bottom: 0.3rem solid transparent;
+  .oe-navigation {
+    .vl-application-header__sub__actions {
+      gap: 0;
     }
 
-    > .vl-link:hover,
-    > .vl-link:focus-visible,
-    > details > summary:hover,
-    > details > summary:focus-visible {
-      border-bottom-color: rgba($white, 0.5);
+    // align the outer tabs' text with the title and the header links
+    .vl-application-header__sub-actions {
+      margin-left: -$vl-spacing-xsmall;
     }
 
-    > .vl-link[aria-current="page"] {
-      border-bottom-color: $white;
+    .oe-navigation__actions {
+      margin-right: -$vl-spacing-xsmall;
+    }
+
+    .vl-application-header__sub__action {
+      > .vl-link,
+      > details > summary {
+        padding: 1.2rem $vl-spacing-xsmall;
+        border-radius: $vl-form-border-radius $vl-form-border-radius 0 0;
+        font-weight: 500;
+      }
+
+      > .vl-link:hover,
+      > .vl-link:focus-visible,
+      > details > summary:hover,
+      > details > summary:focus-visible,
+      > details[open] > summary {
+        background: rgba($white, 0.15);
+      }
+
+      // active tab: white, joined to the page below
+      > .vl-link[aria-current="page"] {
+        // WU themed header sets `color: var(--vl-theme-fg-color) !important` on links
+        --vl-theme-fg-color: #{$primary-color};
+        background: $white;
+        font-weight: 700;
+      }
     }
   }
 }
