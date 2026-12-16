@@ -49,7 +49,8 @@ $vl-icon-font-location: "../node_modules/@govflanders/vl-ui-design-system-style/
 **/
 
 // Override CSS custom properties
-:root {
+:root,
+.vl-page {
   --vl-theme-primary-color: #{$primary-color};
   --vl-theme-primary-color-60: #{color.mix($primary-color, $white, 60%)};
   --vl-theme-primary-color-70: #{color.mix($primary-color, $white, 70%)};
