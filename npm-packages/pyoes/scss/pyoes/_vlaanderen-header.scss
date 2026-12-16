@@ -1,0 +1,6 @@
+// Reserve the space of the Vlaanderen global header before its widget script
+// has rendered it, so the page does not jump down on load.
+// Override --oe-vlaanderen-header-height if a header renders taller.
+.vlaanderen-header-container {
+  min-height: var(--oe-vlaanderen-header-height, 43px);
+}

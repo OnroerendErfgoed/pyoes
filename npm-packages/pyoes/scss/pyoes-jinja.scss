@@ -7,6 +7,7 @@
   @at-root (without: all) {
     @layer pyoes {
       @import "pyoes/oe-general";
+      @import "pyoes/vlaanderen-header";
       @import "pyoes/oe-header";
       @import "pyoes/oe-footer";
     }
