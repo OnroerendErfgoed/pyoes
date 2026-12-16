@@ -3,7 +3,7 @@
 from __future__ import unicode_literals
 
 import pytest
-from jinja2 import Environment, PackageLoader, StrictUndefined
+from jinja2 import ChoiceLoader, DictLoader, Environment, PackageLoader, StrictUndefined
 from pyramid import testing
 
 from pyoes import includeme
@@ -78,7 +78,20 @@ class TestHeaderNavActions:
             '{% extends "pyoes/header.jinja2" %}'
             "{% block nav_actions %}<button>Help</button>{% endblock %}"
         )
-        html = template.render(main_nav=[("info", "Info", "/info")])
+        html = template.render()  # no main_nav: the override alone shows the nav
+        assert '<nav class="oe-navigation"' in html
+        assert (
+            '<div class="oe-navigation__group oe-navigation__actions"><button>Help</button>'
+            in html
+        )
+
+    def test_actions_block_override_with_super(self, environment):
+        template = environment.from_string(
+            '{% extends "pyoes/header.jinja2" %}'
+            "{% block nav_actions %}{{ super() }}<button>Help</button>{% endblock %}"
+        )
+        html = template.render(nav_actions=[("Contact", "/contact")])
+        assert 'href="/contact"' in html
         assert "<button>Help</button>" in html
 
     def test_mobile_menu(self, environment):
@@ -245,3 +258,63 @@ class TestHeaderBand:
         assert 'oe-breadcrumb__home" href="/app/"' in html
         assert 'href="/a">A</a>' in html
         assert 'aria-current="page">B</span>' in html
+
+
+class TestLayoutOverridesHeaderBlocks:
+    """A page extending the layout can override the blocks of the included header."""
+
+    class Stub:
+        def __getattr__(self, name):
+            return (lambda *args, **kwargs: "") if name.endswith("path") else None
+
+    def render(self, page, **context):
+        environment = Environment(
+            loader=ChoiceLoader(
+                [
+                    DictLoader(
+                        {"page.jinja2": '{% extends "pyoes/layout.jinja2" %}' + page}
+                    ),
+                    PackageLoader("pyoes", "templates"),
+                ]
+            ),
+            autoescape=True,
+        )
+        return environment.get_template("page.jinja2").render(
+            pyoes=self.Stub(), request=self.Stub(), **context
+        )
+
+    def test_default_breadcrumb(self):
+        assert 'class="vl-breadcrumb"' in self.render("")
+
+    def test_hide_breadcrumb(self):
+        assert "vl-breadcrumb" not in self.render(
+            "{% block breadcrumb %}{% endblock %}"
+        )
+
+    def test_breadcrumb_actions(self):
+        html = self.render(
+            '{% block breadcrumb_actions %}<form role="search"></form>{% endblock %}'
+        )
+        assert html.index('class="vl-breadcrumb"') < html.index('<form role="search">')
+        assert html.index('<form role="search">') < html.index("<header")
+
+    def test_header_links(self):
+        html = self.render(
+            '{% block header_links %}<p class="mine"></p>{% endblock %}',
+            header_links=[("Downloads", "/downloads", "Downloads")],
+        )
+        assert '<p class="mine"></p>' in html
+        assert "oe-header__links" not in html
+
+    def test_nav_actions_without_main_nav(self):
+        html = self.render("{% block nav_actions %}<button>Help</button>{% endblock %}")
+        actions = html.split('class="oe-navigation__group oe-navigation__actions">')[1]
+        assert actions.split("</div>")[0].strip() == "<button>Help</button>"
+
+    def test_main_nav(self):
+        html = self.render(
+            '{% block main_nav %}<nav class="mine"></nav>{% endblock %}',
+            main_nav=[("info", "Info", "/info")],
+        )
+        assert '<nav class="mine"></nav>' in html
+        assert "oe-navigation" not in html

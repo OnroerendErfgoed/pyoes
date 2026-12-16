@@ -98,7 +98,15 @@ Gebruik ``None`` als URL voor de huidige pagina. De macro
 kun je ook los gebruiken. Met
 ``{% block breadcrumb %}{% endblock %}`` verberg je de breadcrumb. In
 ``{% block breadcrumb_actions %}`` zet je inhoud rechts in de breadcrumbbalk,
-bijvoorbeeld een zoekveld.
+bijvoorbeeld een zoekveld. In ``{% block nav_actions %}`` zet je eigen inhoud
+rechts in de navigatie in plaats van de links uit ``nav_actions``; de navigatie
+verschijnt dan ook zonder ``main_nav``.
+
+De blokken ``breadcrumb``, ``breadcrumb_actions``, ``header_links``,
+``main_nav`` en ``nav_actions`` kun je overschrijven in een pagina die erft van
+``pyoes/layout.jinja2``. ``{{ super() }}`` werkt daar niet, omdat de layout
+deze blokken zelf niet heeft; dat kan enkel in een template die rechtstreeks
+erft van ``pyoes/header.jinja2``.
 
 .. code-block:: jinja
 

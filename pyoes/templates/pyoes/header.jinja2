@@ -20,15 +20,27 @@
 {% endif -%}
 {% set breadcrumbs = breadcrumbs|default(crumbs.items) -%}
 
+{#
+  Blocks of an included template cannot be overridden by the page that extends
+  the layout, so pyoes/layout.jinja2 passes its `self` as pyoes_layout. Each block
+  below renders the page's version of the block when the page defines one.
+  Templates that extend this header directly override the blocks as usual.
+#}
+{% set page_blocks = pyoes_layout if pyoes_layout is defined else {} -%}
+
 <!-- breadcrumb -->
 {% block breadcrumb scoped %}
+  {% if page_blocks.breadcrumb is defined %}{{ page_blocks.breadcrumb() }}{% else %}
   {% from 'pyoes/macros.jinja2' import render_breadcrumbs %}
   <div class="oe-breadcrumb">
     <div class="vl-layout">
       {{ render_breadcrumbs(breadcrumbs, home_link) }}
-      {% block breadcrumb_actions scoped %}{% endblock %}
+      {% block breadcrumb_actions scoped %}
+        {% if page_blocks.breadcrumb_actions is defined %}{{ page_blocks.breadcrumb_actions() }}{% endif %}
+      {% endblock %}
     </div>
   </div>
+  {% endif %}
 {% endblock %}
 
 <header class="vl-application-header vl-application-header--themed oe-header">
@@ -47,7 +59,7 @@
 
     {% block header_links scoped %}
       <!-- Links right of the title -->
-      {% if header_links %}
+      {% if page_blocks.header_links is defined %}{{ page_blocks.header_links() }}{% elif header_links %}
         <nav class="oe-header__links" aria-label="Extra links">
           <ul>
             {% for text, href, title in header_links %}
@@ -61,8 +73,21 @@
 
 <!-- navigation -->
 {% block main_nav %}
+  {% if page_blocks.main_nav is defined %}{{ page_blocks.main_nav() }}{% else %}
   {% set nav_actions = nav_actions|default([]) -%}
-  {% set has_nav = main_nav|rejectattr('0', 'equalto', 'home')|list or dropdown_main_nav or header_links or nav_actions -%}
+  {# rendered first so an overridden nav_actions block also counts as navigation #}
+  {% set nav_actions_html -%}
+    {% block nav_actions scoped %}
+      {% if page_blocks.nav_actions is defined %}{{ page_blocks.nav_actions() }}{% elif nav_actions %}
+        <ul class="oe-navigation__list">
+          {% for caption, href in nav_actions %}
+            <li class="oe-navigation__item"><a class="vl-link vl-link--block" href="{{ href }}">{{ caption }}</a></li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endblock %}
+  {%- endset %}
+  {% set has_nav = main_nav|rejectattr('0', 'equalto', 'home')|list or dropdown_main_nav or header_links or nav_actions_html|trim -%}
   {% if has_nav %}
   <nav class="oe-navigation" aria-label="Hoofdnavigatie">
     <details class="oe-navigation__menu">
@@ -125,21 +150,14 @@
         </div>
       {% endif %}
 
-      {% block nav_actions scoped %}
-        {% if nav_actions %}
-          <div class="oe-navigation__group oe-navigation__actions">
-            <ul class="oe-navigation__list">
-              {% for caption, href in nav_actions %}
-                <li class="oe-navigation__item"><a class="vl-link vl-link--block" href="{{ href }}">{{ caption }}</a></li>
-              {% endfor %}
-            </ul>
-          </div>
-        {% endif %}
-      {% endblock %}
+      {% if nav_actions_html|trim %}
+        <div class="oe-navigation__group oe-navigation__actions">{{ nav_actions_html }}</div>
+      {% endif %}
 
     </div>
     </details>
   </nav>
+  {% endif %}
   {% endif %}
 {% endblock %}
 
