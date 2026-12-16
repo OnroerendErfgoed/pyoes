@@ -50,7 +50,7 @@ $oe-bp-above-small: $vl-bp-small + 1px;
     padding: $vl-spacing-normal 0;
 
     &:has(+ .oe-navigation) {
-      padding-bottom: $vl-spacing-xsmall;
+      padding-bottom: $vl-spacing-normal;
     }
   }
 
@@ -93,6 +93,7 @@ $oe-bp-above-small: $vl-bp-small + 1px;
 
     .vl-link {
       color: $white;
+      font-size: $vl-base-font-size--small;
       font-weight: 500;
       text-decoration: none;
 
@@ -225,6 +226,7 @@ $oe-bp-above-small: $vl-bp-small + 1px;
       > details > summary {
         padding: 1.2rem $vl-spacing-xsmall;
         border-radius: $vl-form-border-radius $vl-form-border-radius 0 0;
+        font-size: $vl-base-font-size--small;
         font-weight: 500;
       }
 
