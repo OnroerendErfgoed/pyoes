@@ -223,3 +223,32 @@
     </dialog>
   </div>
 {% endmacro %}
+
+
+{#
+  WU breadcrumb: Home followed by ``breadcrumbs``, a list of ``(label, href)``;
+  ``href`` ``None`` marks the current page.
+#}
+{% macro render_breadcrumbs(breadcrumbs, home_link='/') %}
+  <nav class="vl-breadcrumb" aria-label="U bent hier:">
+    <ol class="vl-breadcrumb__list">
+      <li class="vl-breadcrumb__list__item">
+        <span class="vl-breadcrumb__list__item__separator" aria-hidden="true"></span>
+        <a class="vl-breadcrumb__list__item__cta oe-breadcrumb__home" href="{{ home_link }}">
+          <span class="vl-vi vl-vi-places-home" aria-hidden="true"></span>
+          <span>Home</span>
+        </a>
+      </li>
+      {% for caption, href in breadcrumbs %}
+        <li class="vl-breadcrumb__list__item{{ ' vl-breadcrumb__list__item--deactivated' if not href else '' }}">
+          <span class="vl-breadcrumb__list__item__separator" aria-hidden="true"></span>
+          {% if href %}
+            <a class="vl-breadcrumb__list__item__cta" href="{{ href }}">{{ caption }}</a>
+          {% else %}
+            <span class="vl-breadcrumb__list__item__cta" aria-current="page">{{ caption }}</span>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+  </nav>
+{% endmacro %}

@@ -1,123 +1,167 @@
 <!-- header -->
-<!-- wrapper & responsive navigation -->
+{% set home_link = home_link|default('/') -%}
 {% set header_links = header_links|default([]) -%}
-<header class="vl-application-header{{ ' vl-application-header--has-actions' if header_links|length > 0 else '' }}">
+{% set header_context = header_context|default('Onroerend Erfgoed') -%}
+{% set active_main_nav = active_main_nav|default('home') -%}
+{% set main_nav = main_nav|default([]) -%}
+{% set dropdown_main_nav = dropdown_main_nav|default([]) -%}
+
+{# default breadcrumb: Home > active main_nav item (current page); set breadcrumbs for deeper pages #}
+{% set crumbs = namespace(items=[]) -%}
+{% if active_main_nav != 'home' -%}
+  {% for item in main_nav if item[0] == active_main_nav -%}
+    {% set crumbs.items = [(item[1]|striptags, None)] -%}
+  {% endfor -%}
+  {% for id, caption, submenu in dropdown_main_nav -%}
+    {% for sub in submenu if sub[0] == active_main_nav -%}
+      {% set crumbs.items = [(sub[1]|striptags, None)] -%}
+    {% endfor -%}
+  {% endfor -%}
+{% endif -%}
+{% set breadcrumbs = breadcrumbs|default(crumbs.items) -%}
+
+{#
+  Blocks of an included template cannot be overridden by the page that extends
+  the layout, so pyoes/layout.jinja2 passes its `self` as pyoes_layout. Each block
+  below renders the page's version of the block when the page defines one.
+  Templates that extend this header directly override the blocks as usual.
+#}
+{% set page_blocks = pyoes_layout if pyoes_layout is defined else {} -%}
+
+<!-- breadcrumb -->
+{% block breadcrumb scoped %}
+  {% if page_blocks.breadcrumb is defined %}{{ page_blocks.breadcrumb() }}{% else %}
+  {% from 'pyoes/macros.jinja2' import render_breadcrumbs %}
+  <div class="oe-breadcrumb">
+    <div class="vl-layout">
+      {{ render_breadcrumbs(breadcrumbs, home_link) }}
+      {% block breadcrumb_actions scoped %}
+        {% if page_blocks.breadcrumb_actions is defined %}{{ page_blocks.breadcrumb_actions() }}{% endif %}
+      {% endblock %}
+    </div>
+  </div>
+  {% endif %}
+{% endblock %}
+
+<header class="vl-application-header vl-application-header--themed oe-header">
   <div class="vl-layout">
-  <div class="vl-application-header__row">
+  <div class="oe-header__row">
 
-    {% set home_link = home_link|default('/') -%}
-
-    <div class="vl-application-header__content">
-      {% set active_title= active_title|default('Erfgoedstijl') -%}
-      <h1 class="vl-title vl-title--h2 vl-application-header__title">
-        <a class="vl-link" href="{{ home_link }}">{{active_title}}</a>
+    <div class="oe-header__content">
+      {% if header_context %}
+        <p class="oe-header__context">{{ header_context }}</p>
+      {% endif %}
+      {% set active_title = active_title|default('Erfgoedstijl') -%}
+      <h1 class="vl-title vl-title--h1 vl-application-header__title oe-header__title">
+        <a class="vl-link" href="{{ home_link }}">{{ active_title }}</a>
       </h1>
     </div>
+
     {% block header_links scoped %}
-      <!-- Links in header -->
-      {% set header_links = header_links|default([]) -%}
-      {% if header_links|length > 0 %}
-          <nav class="vl-application-header__actions" aria-label="Extra links">
-            <ul class="vl-link-list">
-              {% for text, href, title in header_links %}
-                <li class="vl-application-header__action"><a class="vl-link" href="{{ href }}" target="_blank" rel="noopener" title="{{ title }}">{{ text }}</a></li>
-              {% endfor %}
-            </ul>
-          </nav>
+      <!-- Links right of the title -->
+      {% if page_blocks.header_links is defined %}{{ page_blocks.header_links() }}{% elif header_links %}
+        <nav class="oe-header__links" aria-label="Extra links">
+          <ul>
+            {% for text, href, title in header_links %}
+              <li><a class="vl-link" href="{{ href }}" target="_blank" rel="noopener" title="{{ title }}">{{ text }}</a></li>
+            {% endfor %}
+          </ul>
+        </nav>
       {% endif %}
     {% endblock %}
-  </div>
   </div>
 
 <!-- navigation -->
 {% block main_nav %}
+  {% if page_blocks.main_nav is defined %}{{ page_blocks.main_nav() }}{% else %}
+  {% set nav_actions = nav_actions|default([]) -%}
+  {# rendered first so an overridden nav_actions block also counts as navigation #}
+  {% set nav_actions_html -%}
+    {% block nav_actions scoped %}
+      {% if page_blocks.nav_actions is defined %}{{ page_blocks.nav_actions() }}{% elif nav_actions %}
+        <ul class="oe-navigation__list">
+          {% for caption, href in nav_actions %}
+            <li class="oe-navigation__item"><a class="vl-link vl-link--block" href="{{ href }}">{{ caption }}</a></li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endblock %}
+  {%- endset %}
+  {% set has_nav = main_nav|rejectattr('0', 'equalto', 'home')|list or dropdown_main_nav or header_links or nav_actions_html|trim -%}
+  {% if has_nav %}
   <nav class="oe-navigation" aria-label="Hoofdnavigatie">
-    <div class="vl-layout">
     <details class="oe-navigation__menu">
+    {# mobile only: "Menu" button next to the title opens the menu below it, the same summary closes it again #}
     <summary class="oe-navigation__toggle">
-      <span>Menu</span>
-      <span class="vl-vi vl-vi-menu" aria-hidden="true"></span>
+      <span class="oe-navigation__toggle-open">
+        <span>Menu</span>
+        <span class="vl-vi vl-vi-menu" aria-hidden="true"></span>
+      </span>
+      <span class="oe-navigation__toggle-close">
+        <span class="vl-vi vl-vi-close" aria-hidden="true"></span>
+        <span>Sluiten</span>
+      </span>
     </summary>
-    <div class="vl-application-header__sub">
-      {% set active_main_nav = active_main_nav|default('home') -%}
-      {% set default_main_nav = [
-        ('home', 'Home', '/'),
-        ('zoeken', 'Zoeken', '/'),
-        ('vinden', 'Vinden', '/')
-        ]
-        -%}
-      {% set default_dropdown_main_nav = [] %}
+    <div class="oe-navigation__content">
 
-      {% set main_nav = main_nav|default(default_main_nav) -%}
+      {# MAIN NAV as tabs below the title; 'home' is reachable via the title and breadcrumb #}
+      <div class="oe-navigation__group oe-navigation__main">
+        <ul class="oe-navigation__list">
+          {% for item in main_nav %}
+            {% if item|length == 3 %}
+              {% set id, caption, href = item %}
+              {% set class = None %}
+            {% else %}
+              {% set id, caption, href, class = item %}
+            {% endif %}
+            {% if id != 'home' %}
+              <li class="oe-navigation__item {{ class or '' }}">
+                <a class="vl-link vl-link--block" href="{{ href }}"{% if id == active_main_nav %} aria-current="page"{% endif %}>{{ caption|safe }}</a>
+              </li>
+            {% endif %}
+          {% endfor %}
 
-      {# MAIN NAV #}
-      <div class="vl-application-header__sub-row vl-application-header__sub-actions">
-      <ul class="vl-application-header__sub__actions">
-        {% for item in main_nav %}
-          {% if item|length == 3 %}
-            {% set id, caption, href = item %}
-            {% set class = None %}
-          {% else %}
-            {% set id, caption, href, class = item %}
-          {% endif %}
-          <li class="vl-application-header__sub__action {{class or ''}}">
-            <a class="vl-link vl-link--block{{ ' vl-link--bold' if id == active_main_nav else '' }}" href="{{ href }}"{% if id == active_main_nav %} aria-current="page"{% endif %}{% if id == 'home' %} title="{{ caption|striptags }}"{% endif %}>
-              {% if id == 'home' %}
-                <span class="vl-vi vl-vi-places-home" aria-hidden="true"></span>
-                <span class="vl-u-visually-hidden">{{ caption|striptags }}</span>
-              {% else %}
-                {{ caption|safe }}
-              {% endif %}
-            </a>
-          </li>
-        {% endfor %}
-
-        {% for text, href, title in header_links %}
-          <li class="vl-application-header__sub__action oe-navigation__header-link">
-            <a class="vl-link vl-link--block" href="{{ href }}" target="_blank" rel="noopener" title="{{ title }}">{{ text }}</a>
-          </li>
-        {% endfor %}
-
-      {% set dropdown_main_nav = dropdown_main_nav|default(default_dropdown_main_nav) -%}
-
-      {# DROPDOWN NAV #}
-      {% if dropdown_main_nav|length > 0 %}
+          {# DROPDOWN NAV #}
           {% for id, caption, submenu in dropdown_main_nav %}
-            <li class="vl-application-header__sub__action">
+            <li class="oe-navigation__item">
               <details>
-              <summary><span>{{ caption }}</span><span class="vl-vi vl-vi-nav-down" aria-hidden="true"></span></summary>
-              <ul class="vl-link-list vl-link-list--small">
-                {% for id, subCaption, href in submenu %}
-                  <li class="vl-link-list__item"><a class="vl-link vl-link--block{{ ' vl-link--bold' if id == active_main_nav else '' }}" href="{{ href }}"{% if id == active_main_nav %} aria-current="page"{% endif %}>{{ subCaption }}</a></li>
-                {% endfor %}
-              </ul>
+                <summary><span>{{ caption }}</span><span class="vl-vi vl-vi-nav-down" aria-hidden="true"></span></summary>
+                <ul class="vl-link-list vl-link-list--small">
+                  {% for id, subCaption, href in submenu %}
+                    <li class="vl-link-list__item"><a class="vl-link vl-link--block" href="{{ href }}"{% if id == active_main_nav %} aria-current="page"{% endif %}>{{ subCaption }}</a></li>
+                  {% endfor %}
+                </ul>
               </details>
             </li>
           {% endfor %}
-      {% endif %}
-      </ul>
+        </ul>
       </div>
 
-      {% block nav_actions scoped %}
-        {% set nav_actions = nav_actions|default([]) -%}
-        {% if nav_actions|length > 0 %}
-          <div class="vl-application-header__sub-row oe-navigation__actions">
-            <ul class="vl-application-header__sub__actions">
-              {% for caption, href in nav_actions %}
-                <li class="vl-application-header__sub__action"><a class="vl-link vl-link--block" href="{{ href }}">{{ caption }}</a></li>
-              {% endfor %}
-            </ul>
-          </div>
-        {% endif %}
-      {% endblock %}
+      {# header_links: shown right of the title, repeated here for the mobile menu #}
+      {% if header_links %}
+        <div class="oe-navigation__group oe-navigation__header-links">
+          <ul class="oe-navigation__list">
+            {% for text, href, title in header_links %}
+              <li class="oe-navigation__item oe-navigation__header-link">
+                <a class="vl-link vl-link--block" href="{{ href }}" target="_blank" rel="noopener" title="{{ title }}">{{ text }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      {% if nav_actions_html|trim %}
+        <div class="oe-navigation__group oe-navigation__actions">{{ nav_actions_html }}</div>
+      {% endif %}
 
     </div>
     </details>
-    </div>
   </nav>
+  {% endif %}
+  {% endif %}
 {% endblock %}
+
+  </div>
 </header>
 
 <!-- end header -->
-
-

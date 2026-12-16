@@ -74,6 +74,8 @@
   {% endblock %}
 
   {% block header scoped %}
+    {# lets the page override the blocks of the included header, see pyoes/header.jinja2 #}
+    {% set pyoes_layout = self %}
     {% include "pyoes/header.jinja2" %}
   {% endblock %}
 
@@ -88,8 +90,6 @@
       </div> 
     </div> 
   </main>
-
-  <div class="push"></div>
 
   <div id="footerContainer">
     {% block vlaanderen_footer scoped %}

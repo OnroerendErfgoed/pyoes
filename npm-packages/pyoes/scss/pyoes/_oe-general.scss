@@ -1,11 +1,24 @@
-body {
-  background: $body-bg;
+// Space between the header and the content: WU gives the first region 6rem
+.vl-main > .vl-region:first-child {
+  padding-top: $vl-spacing-medium;
 
-  > .vl-page {
-    background: inherit;
+  @include respond-to(small) {
+    padding-top: $vl-spacing-normal;
+  }
+}
+
+// Detail page heading: title with URI below
+.oe-heading {
+  margin-bottom: $vl-spacing-medium;
+
+  &__title {
+    line-height: 1.2;
+    margin-bottom: $vl-spacing-xxsmall;
   }
 
-  .vl-sidebar-header {
-    background: $white;
+  &__uri {
+    color: $light-purple;
+    margin-bottom: $vl-spacing-normal;
+    overflow-wrap: anywhere;
   }
 }
