@@ -11,7 +11,6 @@ from starlette.testclient import TestClient
 import pyoes.fastapi
 from pyoes import includeme
 from pyoes.context import PyoesContext
-from pyoes.context import VERSION
 from pyoes.pyramid import PyramidContext
 
 
@@ -37,7 +36,7 @@ class TestLayout:
 
     def test_without_settings(self):
         html = self.render(make_context())
-        assert f'href="/s/pyoes:static/css/app.css?v={VERSION}"' in html
+        assert 'href="/s/pyoes:static/css/app.css"' in html
         assert '<main class="vl-main">' in html
         assert '<div class="vl-region">' in html
         assert '<div class="vl-layout">' in html
@@ -69,12 +68,13 @@ class TestLayout:
             home_route="/home/",
             css_files=["/custom.css", "/other.css?a=1"],
             js_files=["/app.js"],
+            app_version="1.2.3",
         )
         assert "/widget/from-template/embed" in html
         assert 'loginUrl: "/home/aanmelden"' in html
-        assert f'href="/custom.css?v={VERSION}"' in html
-        assert f'href="/other.css?a=1&amp;v={VERSION}"' in html
-        assert f'src="/app.js?v={VERSION}"' in html
+        assert 'href="/custom.css?v=1.2.3"' in html
+        assert 'href="/other.css?a=1&amp;v=1.2.3"' in html
+        assert 'src="/app.js?v=1.2.3"' in html
         assert "app.css" not in html
 
 
@@ -86,12 +86,6 @@ class TestAppVersion:
             .render(pyoes=make_context(), app_version="1.2.3")
         )
         assert 'href="/s/pyoes:static/css/app.css?v=1.2.3"' in html
-
-    def test_jinja2_global(self):
-        env = environment()
-        env.globals["app_version"] = "1.2.3"
-        html = env.get_template("pyoes/layout.jinja2").render(pyoes=make_context())
-        assert 'app.css?v=1.2.3"' in html
 
     def test_set_in_child_template(self):
         html = (
@@ -144,7 +138,6 @@ class TestPyramid:
         assert ctx.home_url == "/"
         assert ctx.authenticated_userid is None
         assert ctx.user is None
-        assert ctx.version == VERSION
 
     def test_render_layout(self, config):
         includeme(config)
@@ -212,7 +205,7 @@ class TestFastAPI:
     def test_render_layout(self, client):
         res = client.get("/")
         assert res.status_code == 200
-        assert f'href="/pyoes_static/css/app.css?v={VERSION}"' in res.text
+        assert 'href="/pyoes_static/css/app.css"' in res.text
 
     def test_static_files(self, client):
         assert client.get("/pyoes_static/robots.txt").status_code == 200

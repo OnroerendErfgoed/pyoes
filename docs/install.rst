@@ -81,30 +81,15 @@ Cache busting
 
 De layout voegt ``?v=<versie>`` toe aan de urls in ``css_files`` en
 ``js_files``, zodat browsers na een release meteen de nieuwe bestanden ophalen.
-Die versie is de template variabele ``app_version``. Zet die per applicatie,
-bij voorkeur vanuit code zodat ze mee verandert met elke release, bv. als
-jinja2 global in je main functie:
-
-.. code-block:: python
-
-    from importlib.metadata import version
-
-    config.include('pyramid_jinja2')
-    config.commit()
-    config.get_jinja2_environment().globals['app_version'] = version('<distributie>')
-
-of in FastAPI: ``templates.env.globals['app_version'] = version('<distributie>')``.
-
-Een vaste waarde in de eigen basis template kan ook, maar moet dan bij elke
-release aangepast worden:
+Die versie is de template variabele ``app_version``. Zet die per applicatie
+in de eigen basis template, en pas ze aan bij elke release:
 
 .. code-block:: jinja
 
     {% extends "pyoes/layout.jinja2" %}
     {% set app_version = "1.4.0" %}
 
-Zonder ``app_version`` gebruikt de layout de versie van :mod:`pyoes`. Die
-verandert niet bij een release van de applicatie zelf, dus zet ``app_version``.
+Zonder ``app_version`` krijgen de urls geen ``?v=``.
 
 .. _fastapi:
 

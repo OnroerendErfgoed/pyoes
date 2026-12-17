@@ -22,8 +22,8 @@
 {% set datum_copyright = datum_copyright|default('2025') -%}
 {% set home_route = home_route if home_route is defined else pyoes.home_url -%}
 
-{#- cache busting: apps set app_version (template variable or jinja2 global), else the pyoes version -#}
-{% set app_version = app_version|default(pyoes.version, true) -%}
+{#- cache busting: apps set app_version in their base template -#}
+{% set app_version = app_version|default(None) -%}
 {% macro versioned(url) -%}
   {{ url }}{% if app_version %}{{ '&' if '?' in url else '?' }}v={{ app_version }}{% endif %}
 {%- endmacro %}

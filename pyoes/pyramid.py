@@ -6,8 +6,6 @@ and makes the ``pyoes`` template context available in every rendered template.
 from pyramid.config import Configurator
 from pyramid.events import BeforeRender
 
-from pyoes.context import VERSION
-
 
 class PyramidContext:
     """
@@ -58,10 +56,6 @@ class PyramidContext:
     @property
     def user(self):
         return getattr(self.request, "user", None)
-
-    @property
-    def version(self):
-        return VERSION
 
     @property
     def home_url(self):
