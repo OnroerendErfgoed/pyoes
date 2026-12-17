@@ -22,11 +22,10 @@
 {% set datum_copyright = datum_copyright|default('2025') -%}
 {% set home_route = home_route if home_route is defined else pyoes.home_url -%}
 
-{% set asset_version = asset_version|default(pyoes.asset_version(app_package), true) -%}
-
-{#- cache busting: append the app (or pyoes) version to asset urls -#}
+{#- cache busting: apps set app_version (template variable or jinja2 global), else the pyoes version -#}
+{% set app_version = app_version|default(pyoes.version, true) -%}
 {% macro versioned(url) -%}
-  {{ url }}{% if asset_version %}{{ '&' if '?' in url else '?' }}v={{ asset_version }}{% endif %}
+  {{ url }}{% if app_version %}{{ '&' if '?' in url else '?' }}v={{ app_version }}{% endif %}
 {%- endmacro %}
 
 <head>
