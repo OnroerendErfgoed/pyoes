@@ -73,6 +73,49 @@ Deze lijst bevat paren van een label en een URL en is standaard leeg:
         ('Help', request.route_path('help'))
     ] -%}
 
+De header toont een paarse band met een klein contextlabel boven de titel
+(``header_context``, standaard ``'Onroerend Erfgoed'``; zet op ``None`` om het
+te verbergen). ``main_nav`` staat als tabs onder de titel. Het ``home``-item
+uit ``main_nav`` wordt niet getoond: home is bereikbaar via de titel en de
+breadcrumb.
+
+Enkel voor toepassingen die het nodig hebben (zoals inventaris met Downloads en
+Hergebruik) staan de links uit ``header_links`` rechts naast de titel. Op kleine
+schermen zitten alle links in het menu. In de demo zie je dit met
+``?header_links=1``.
+
+Op kleine schermen staat rechts van de titel een knop "Menu". Die opent het
+menu onder de titel en duwt de inhoud naar beneden (zonder JavaScript, met
+``<details>``); dezelfde knop wordt dan "Sluiten". Tussen de groepen
+(``main_nav``, ``header_links`` en ``nav_actions``) staat een dunne scheidingslijn.
+
+Boven de band staat een breadcrumb die altijd begint met Home (``home_link``).
+Standaard volgt daarop het actieve item uit ``main_nav`` (of ``dropdown_main_nav``)
+als huidige pagina, op basis van ``active_main_nav``. Voor diepere pagina's geef
+je zelf ``breadcrumbs`` mee, een lijst van paren van een label en een URL.
+Gebruik ``None`` als URL voor de huidige pagina. De macro
+``render_breadcrumbs(breadcrumbs, home_link)`` uit :file:`pyoes/macros.jinja2`
+kun je ook los gebruiken. Met
+``{% block breadcrumb %}{% endblock %}`` verberg je de breadcrumb. In
+``{% block breadcrumb_actions %}`` zet je inhoud rechts in de breadcrumbbalk,
+bijvoorbeeld een zoekveld. In ``{% block nav_actions %}`` zet je eigen inhoud
+rechts in de navigatie in plaats van de links uit ``nav_actions``; de navigatie
+verschijnt dan ook zonder ``main_nav``.
+
+De blokken ``breadcrumb``, ``breadcrumb_actions``, ``header_links``,
+``main_nav`` en ``nav_actions`` kun je overschrijven in een pagina die erft van
+``pyoes/layout.jinja2``. ``{{ super() }}`` werkt daar niet, omdat de layout
+deze blokken zelf niet heeft; dat kan enkel in een template die rechtstreeks
+erft van ``pyoes/header.jinja2``.
+
+.. code-block:: jinja
+
+    {% set header_context = 'Onroerend Erfgoed' -%}
+    {% set breadcrumbs = [
+        ('Dossiers', request.route_path('dossiers')),
+        ('Van Humbeeck, Astrid', None)
+    ] -%}
+
 ``login_nav`` en ``login_sub_nav`` worden niet meer gebruikt. De navigatie
 toont geen aanmeldlinks of accountmenu op basis van de aangemelde gebruiker.
 

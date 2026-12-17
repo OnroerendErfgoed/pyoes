@@ -17,4 +17,10 @@
 
 {% set dropdown_main_nav = [] -%}
 
+{# demo: show links right of the title (like inventaris) with ?header_links=1 #}
+{% set header_links = [
+	('Downloads', '#', 'Ga naar de downloads'),
+	('Hergebruik', '#', 'Ga naar de hergebruik pagina'),
+] if request.params.get('header_links') else [] -%}
+
 {% set nav_actions = [('Contact', 'https://www.onroerenderfgoed.be/contact')] -%}
