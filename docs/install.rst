@@ -76,6 +76,21 @@ templates halen hun instellingen (``plausible.domain_hash``,
 ``pyoes.banner.detail``) en urls daaruit, en niet meer rechtstreeks uit
 ``request``. Zonder ``config.include('pyoes')`` werken de templates dus niet.
 
+Cache busting
+-------------
+
+De layout voegt ``?v=<versie>`` toe aan de urls in ``css_files`` en
+``js_files``, zodat browsers na een release meteen de nieuwe bestanden ophalen.
+Die versie is de template variabele ``app_version``. Zet die per applicatie
+in de eigen basis template, en pas ze aan bij elke release:
+
+.. code-block:: jinja
+
+    {% extends "pyoes/layout.jinja2" %}
+    {% set app_version = "1.4.0" %}
+
+Zonder ``app_version`` krijgen de urls geen ``?v=``.
+
 .. _fastapi:
 
 FastAPI
