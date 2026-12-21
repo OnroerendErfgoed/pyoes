@@ -221,7 +221,10 @@ $oe-bp-above-small: $vl-bp-small + 1px;
       margin-right: -$vl-spacing-xsmall;
     }
 
+    // tabs fill the row height (e.g. the taller home icon tab), so the active tab touches the page
     .oe-navigation__item {
+      display: flex;
+
       > .vl-link,
       > details > summary {
         padding: 1.2rem $vl-spacing-xsmall;
@@ -244,6 +247,16 @@ $oe-bp-above-small: $vl-bp-small + 1px;
         background: $white;
         font-weight: 700;
       }
+    }
+
+    // home tab: icon only, label for screen readers
+    .oe-navigation__home-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
   }
 }
@@ -370,6 +383,13 @@ $oe-bp-above-small: $vl-bp-small + 1px;
         color: $primary-color;
         background: $white;
       }
+    }
+
+    // home item: icon with visible label
+    .oe-navigation__home > .vl-link {
+      display: flex;
+      align-items: center;
+      gap: $vl-spacing-xsmall;
     }
 
     details > .vl-link-list {

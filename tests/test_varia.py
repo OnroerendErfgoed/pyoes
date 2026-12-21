@@ -146,7 +146,7 @@ class TestHeaderBand:
         assert 'oe-breadcrumb__home" href="/app/">' in html
         assert "vl-vi-places-home" in html
         assert 'href="/app/info">Info</a>' in html
-        assert html.count('href="/app/"') == 2  # title and breadcrumb only
+        assert html.count('href="/app/"') == 3  # title, breadcrumb and home tab
 
     def test_breadcrumbs(self, environment):
         html = self.render(
@@ -175,6 +175,32 @@ class TestHeaderBand:
     def test_no_nav_when_only_home(self, environment):
         html = self.render(environment, main_nav=[("home", "Home", "/")])
         assert "oe-navigation" not in html
+
+    def test_home_tab_first_and_active_by_default(self, environment):
+        html = self.render(
+            environment,
+            home_link="/app/",
+            main_nav=[("info", "Info", "/app/info")],
+        )
+        nav = html.split('class="oe-navigation__list"')[1]
+        assert nav.index("oe-navigation__home") < nav.index('href="/app/info"')
+        assert (
+            '<a class="vl-link vl-link--block" href="/app/" title="Home" aria-current="page">'
+            in nav
+        )
+        assert '<span class="oe-navigation__home-label">Home</span>' in nav
+
+    def test_home_tab_uses_home_item_of_main_nav(self, environment):
+        html = self.render(
+            environment,
+            home_link="/app/",
+            active_main_nav="info",
+            main_nav=[("home", "<b>Start</b>", "/start"), ("info", "Info", "/info")],
+        )
+        nav = html.split('class="oe-navigation__list"')[1]
+        assert '<a class="vl-link vl-link--block" href="/start" title="Start">' in nav
+        assert nav.count('aria-current="page"') == 1
+        assert 'href="/info" aria-current="page">Info</a>' in nav
 
     def test_header_links_right_of_title(self, environment):
         html = self.render(

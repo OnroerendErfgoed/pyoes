@@ -104,9 +104,21 @@
     </summary>
     <div class="oe-navigation__content">
 
-      {# MAIN NAV as tabs below the title; 'home' is reachable via the title and breadcrumb #}
+      {# MAIN NAV as tabs below the title, always starting with a home tab (icon) so the landing page has an active tab;
+         a ('home', caption, href) item in main_nav sets its caption and href, otherwise home_link is used #}
+      {% set home = namespace(caption='Home', href=home_link) -%}
+      {% for item in main_nav if item[0] == 'home' -%}
+        {% set home.caption = item[1]|striptags -%}
+        {% set home.href = item[2] -%}
+      {% endfor -%}
       <div class="oe-navigation__group oe-navigation__main">
         <ul class="oe-navigation__list">
+          <li class="oe-navigation__item oe-navigation__home">
+            <a class="vl-link vl-link--block" href="{{ home.href }}" title="{{ home.caption }}"{% if active_main_nav == 'home' %} aria-current="page"{% endif %}>
+              <span class="vl-vi vl-vi-places-home" aria-hidden="true"></span>
+              <span class="oe-navigation__home-label">{{ home.caption }}</span>
+            </a>
+          </li>
           {% for item in main_nav %}
             {% if item|length == 3 %}
               {% set id, caption, href = item %}
