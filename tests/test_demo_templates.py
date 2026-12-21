@@ -39,6 +39,7 @@ def test_only_required_templates_remain():
         "index.jinja2",
         "typo.jinja2",
         "article.jinja2",
+        "detail.jinja2",
         "burgerprofielv5.jinja2",
         "burgerprofielv5_2.jinja2",
         "401.jinja2",
@@ -51,7 +52,7 @@ def test_only_required_templates_remain():
     assert required == {
         path.relative_to(templates).as_posix() for path in templates.rglob("*.jinja2")
     }
-    assert len(required) == 20
+    assert len(required) == 21
 
 
 class LinkParser(HTMLParser):
@@ -73,6 +74,7 @@ class LinkParser(HTMLParser):
         ("/", "Artikelpagina met 8/4-indeling"),
         ("/typo", "Typografie en iconen"),
         ("/article", "Erkende intergemeentelijke onroerenderfgoeddiensten"),
+        ("/detail", "OE/ERK/Archeoloog/2018/00018"),
         ("/burgerprofielv5", "test met burgerprofiel v5"),
         (
             "/burgerprofielv5_2",
@@ -99,6 +101,7 @@ def test_demo_pages_render_with_valid_navigation(app, path, content):
                 "/",
                 "/typo",
                 "/article",
+                "/detail",
                 "/burgerprofielv5",
                 "/burgerprofielv5_2",
                 "/401",
@@ -113,7 +116,9 @@ def test_home_links_to_all_demo_pages(app):
     parser = LinkParser()
     parser.feed(response.text)
 
-    assert {"/typo", "/article", "/401", "/403", "/404", "/500"} <= set(parser.links)
+    assert {"/typo", "/article", "/detail", "/401", "/403", "/404", "/500"} <= set(
+        parser.links
+    )
     assert 'aria-labelledby="examples-title"' in response.text
     assert 'aria-labelledby="errors-title"' in response.text
 
@@ -121,9 +126,10 @@ def test_home_links_to_all_demo_pages(app):
 @pytest.mark.parametrize(
     "path, active_href",
     [
-        ("/", None),  # home lives in title and breadcrumb, not in the nav
+        ("/", "/"),
         ("/typo", "/typo"),
         ("/article", "/article"),
+        ("/detail", "/detail"),
         ("/burgerprofielv5", "/burgerprofielv5"),
         ("/burgerprofielv5_2", "/burgerprofielv5_2"),
         ("/401", None),
@@ -159,6 +165,7 @@ def test_only_retained_demo_routes_are_registered(app):
         "home",
         "typo",
         "article",
+        "detail",
         "burgerprofielv5",
         "burgerprofielv5_2",
         "401",

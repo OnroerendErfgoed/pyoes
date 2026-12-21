@@ -7,6 +7,15 @@
   }
 }
 
+// Space between the content and the footer: WU gives the last region 6rem (3rem on mobile)
+.vl-main > .vl-region:last-child {
+  padding-bottom: $vl-spacing-medium;
+
+  @include respond-to(small) {
+    padding-bottom: $vl-spacing-normal;
+  }
+}
+
 // Detail page heading: title with URI below
 .oe-heading {
   margin-bottom: $vl-spacing-medium;

@@ -66,12 +66,36 @@ class TestLayout:
             make_context(burgerprofiel_header_id="from-context"),
             burgerprofiel_header_id="from-template",
             home_route="/home/",
-            css_files=["/custom.css"],
+            css_files=["/custom.css", "/other.css?a=1"],
+            js_files=["/app.js"],
+            app_version="1.2.3",
         )
         assert "/widget/from-template/embed" in html
         assert 'loginUrl: "/home/aanmelden"' in html
-        assert 'href="/custom.css"' in html
+        assert 'href="/custom.css?v=1.2.3"' in html
+        assert 'href="/other.css?a=1&amp;v=1.2.3"' in html
+        assert 'src="/app.js?v=1.2.3"' in html
         assert "app.css" not in html
+
+
+class TestAppVersion:
+    def test_template_variable(self):
+        html = (
+            environment()
+            .get_template("pyoes/layout.jinja2")
+            .render(pyoes=make_context(), app_version="1.2.3")
+        )
+        assert 'href="/s/pyoes:static/css/app.css?v=1.2.3"' in html
+
+    def test_set_in_child_template(self):
+        html = (
+            environment()
+            .from_string(
+                '{% extends "pyoes/layout.jinja2" %}{% set app_version = "1.2.3" %}'
+            )
+            .render(pyoes=make_context())
+        )
+        assert 'app.css?v=1.2.3"' in html
 
 
 def test_generate_uri():

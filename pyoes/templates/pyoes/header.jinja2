@@ -20,12 +20,6 @@
 {% endif -%}
 {% set breadcrumbs = breadcrumbs|default(crumbs.items) -%}
 
-{#
-  Blocks of an included template cannot be overridden by the page that extends
-  the layout, so pyoes/layout.jinja2 passes its `self` as pyoes_layout. Each block
-  below renders the page's version of the block when the page defines one.
-  Templates that extend this header directly override the blocks as usual.
-#}
 {% set page_blocks = pyoes_layout if pyoes_layout is defined else {} -%}
 
 <!-- breadcrumb -->
@@ -75,7 +69,6 @@
 {% block main_nav %}
   {% if page_blocks.main_nav is defined %}{{ page_blocks.main_nav() }}{% else %}
   {% set nav_actions = nav_actions|default([]) -%}
-  {# rendered first so an overridden nav_actions block also counts as navigation #}
   {% set nav_actions_html -%}
     {% block nav_actions scoped %}
       {% if page_blocks.nav_actions is defined %}{{ page_blocks.nav_actions() }}{% elif nav_actions %}
@@ -91,7 +84,6 @@
   {% if has_nav %}
   <nav class="oe-navigation" aria-label="Hoofdnavigatie">
     <details class="oe-navigation__menu">
-    {# mobile only: "Menu" button next to the title opens the menu below it, the same summary closes it again #}
     <summary class="oe-navigation__toggle">
       <span class="oe-navigation__toggle-open">
         <span>Menu</span>
@@ -104,9 +96,19 @@
     </summary>
     <div class="oe-navigation__content">
 
-      {# MAIN NAV as tabs below the title; 'home' is reachable via the title and breadcrumb #}
+      {% set home = namespace(caption='Home', href=home_link) -%}
+      {% for item in main_nav if item[0] == 'home' -%}
+        {% set home.caption = item[1]|striptags -%}
+        {% set home.href = item[2] -%}
+      {% endfor -%}
       <div class="oe-navigation__group oe-navigation__main">
         <ul class="oe-navigation__list">
+          <li class="oe-navigation__item oe-navigation__home">
+            <a class="vl-link vl-link--block" href="{{ home.href }}" title="{{ home.caption }}"{% if active_main_nav == 'home' %} aria-current="page"{% endif %}>
+              <span class="vl-vi vl-vi-places-home" aria-hidden="true"></span>
+              <span class="oe-navigation__home-label">{{ home.caption }}</span>
+            </a>
+          </li>
           {% for item in main_nav %}
             {% if item|length == 3 %}
               {% set id, caption, href = item %}

@@ -91,6 +91,7 @@ def main(global_config, **settings):  # pragma: no cover
     config.add_route("home", "/")
     config.add_route("typo", "/typo")
     config.add_route("article", "/article")
+    config.add_route("detail", "/detail")
     config.add_route("burgerprofielv5", "/burgerprofielv5")
     config.add_route("burgerprofielv5_2", "/burgerprofielv5_2")
     config.add_route("401", "/401")
