@@ -28,6 +28,11 @@ def article(request):
     return {}
 
 
+@view_config(route_name="detail", renderer="templates/detail.jinja2")
+def detail(request):
+    return {}
+
+
 @view_config(route_name="401", renderer="templates/401.jinja2")
 def viernuleen(request):
     return {}

@@ -1,0 +1,46 @@
+{% extends "layout.jinja2" %}
+
+{% block content %}
+  {# Detail page heading: pick the parts each type of detail has (label, subtitle, ID, URI, actions) #}
+  <header class="oe-detail-heading">
+    <div class="oe-detail-heading__top">
+      <p class="oe-detail-heading__label">
+        <span class="vl-vi vl-vi-document" aria-hidden="true"></span>
+        <span>Detail type</span>
+      </p>
+      <div class="oe-detail-heading__actions">
+        <a class="oe-detail-heading__action" href="#" title="Bewerk dit dossier">
+          <span class="vl-vi vl-vi-pencil" aria-hidden="true"></span>
+          <span class="vl-u-visually-hidden">Bewerken</span>
+        </a>
+      </div>
+    </div>
+    <h2 class="vl-title vl-title--h1 oe-detail-heading__title">Onroerend Erfgoed (OE)</h2>
+    <p class="oe-detail-heading__subtitle">OE/ERK/Archeoloog/2018/00018</p>
+    <dl class="oe-detail-heading__meta">
+      <div><dt>ID</dt><dd>3</dd></div>
+      <div>
+        <dt>URI</dt>
+        <dd>
+          https://dev-id.erfgoed.net/test/3
+          <button type="button" class="oe-detail-heading__copy" title="Kopieer URI"
+                  data-uri="https://dev-id.erfgoed.net/test/3"
+                  onclick="navigator.clipboard.writeText(this.dataset.uri).then(() => this.classList.add('is-copied'))">
+            <span class="vl-vi vl-vi-file-copy" aria-hidden="true"></span>
+            <span class="vl-u-visually-hidden">Kopieer URI</span>
+          </button>
+        </dd>
+      </div>
+    </dl>
+  </header>
+
+  <section class="vl-u-spacer-bottom">
+    <h2 class="vl-title vl-title--h2">Gegevens</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras leo lacus, ultrices in orci id, porttitor finibus metus. Pellentesque iaculis libero a erat tempor, id interdum lectus sodales.</p>
+  </section>
+
+  <section class="vl-u-spacer-bottom">
+    <h2 class="vl-title vl-title--h2">Dossier</h2>
+    <p>Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.</p>
+  </section>
+{% endblock %}
