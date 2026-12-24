@@ -84,6 +84,17 @@ Hergebruik) staan de links uit ``header_links`` rechts naast de titel. Op kleine
 schermen zitten alle links in het menu. In de demo zie je dit met
 ``?header_links=1``.
 
+Elke link in ``header_links`` bestaat uit een label, een URL en een titel. De
+link opent standaard in hetzelfde tabblad. Geef optioneel een vierde waarde mee
+voor het ``target``, bijvoorbeeld ``'_blank'`` voor externe links:
+
+.. code-block:: jinja
+
+    {% set header_links = [
+        ('Downloads', request.route_path('downloads'), 'Ga naar de downloads'),
+        ('Over ons', 'https://www.onroerenderfgoed.be/over-ons', 'Meer informatie over ons', '_blank')
+    ] -%}
+
 Op kleine schermen staat rechts van de titel een knop "Menu". Die opent het
 menu onder de titel en duwt de inhoud naar beneden (zonder JavaScript, met
 ``<details>``); dezelfde knop wordt dan "Sluiten". Tussen de groepen
