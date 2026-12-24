@@ -211,6 +211,25 @@ class TestHeaderBand:
         assert 'href="/downloads"' in links
         assert 'class="oe-navigation__item oe-navigation__header-link"' in html
 
+    def test_header_links_optional_target(self, environment):
+        html = self.render(
+            environment,
+            header_links=[
+                ("Downloads", "/downloads", "Ga naar de downloads"),
+                ("Over ons", "https://example.com", "Meer info", "_blank"),
+            ],
+        )
+        # both right of the title and in the mobile menu
+        assert html.count('href="/downloads" title="Ga naar de downloads"') == 2
+        assert (
+            html.count(
+                'href="https://example.com" target="_blank" rel="noopener"'
+                ' title="Meer info"'
+            )
+            == 2
+        )
+        assert html.count("target=") == 2
+
     def test_no_header_links_nav_without_links(self, environment):
         assert "oe-header__links" not in self.render(environment)
 

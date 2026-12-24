@@ -1,6 +1,7 @@
 Unreleased
 ==========
 
+- ``header_links`` openen standaard in hetzelfde tabblad; geef optioneel een vierde waarde mee voor het ``target``, bijvoorbeeld ``'_blank'`` (#404).
 - Cache busting: de layout voegt ``?v=<app_version>`` toe aan ``css_files`` en ``js_files`` als de applicatie ``app_version`` zet (#395).
 - Verwijder de public-, admin- en processcaffolds en het ongebruikte script voor pinpointafbeeldingen.
 - Toon het aanhalingsteken van citaten in wit op de paarse achtergrond.

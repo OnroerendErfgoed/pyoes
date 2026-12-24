@@ -56,8 +56,10 @@
       {% if page_blocks.header_links is defined %}{{ page_blocks.header_links() }}{% elif header_links %}
         <nav class="oe-header__links" aria-label="Extra links">
           <ul>
-            {% for text, href, title in header_links %}
-              <li><a class="vl-link" href="{{ href }}" target="_blank" rel="noopener" title="{{ title }}">{{ text }}</a></li>
+            {% for item in header_links %}
+              {% set text, href, title = item[:3] %}
+              {% set target = item[3]|default(None) %}
+              <li><a class="vl-link" href="{{ href }}"{% if target %} target="{{ target }}"{% endif %}{% if target == '_blank' %} rel="noopener"{% endif %} title="{{ title }}">{{ text }}</a></li>
             {% endfor %}
           </ul>
         </nav>
@@ -143,9 +145,11 @@
       {% if header_links %}
         <div class="oe-navigation__group oe-navigation__header-links">
           <ul class="oe-navigation__list">
-            {% for text, href, title in header_links %}
+            {% for item in header_links %}
+              {% set text, href, title = item[:3] %}
+              {% set target = item[3]|default(None) %}
               <li class="oe-navigation__item oe-navigation__header-link">
-                <a class="vl-link vl-link--block" href="{{ href }}" target="_blank" rel="noopener" title="{{ title }}">{{ text }}</a>
+                <a class="vl-link vl-link--block" href="{{ href }}"{% if target %} target="{{ target }}"{% endif %}{% if target == '_blank' %} rel="noopener"{% endif %} title="{{ title }}">{{ text }}</a>
               </li>
             {% endfor %}
           </ul>
